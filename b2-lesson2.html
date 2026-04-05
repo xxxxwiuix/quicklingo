@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Урок 2: Advanced Conditionals - Сложные условные предложения - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .conditional-advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .cond-advanced-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--light-cream);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .cond-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .cond-formula {
+            background: var(--navy);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .mixed-timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--light-cream);
+            border-radius: 15px;
+        }
+        
+        .wish-card {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .wish-examples {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .inversion-card {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="b2-lesson1.html" class="nav-arrow">←</a>
+                    <a href="b2-lesson3.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">B2 • Урок 2</span>
+                <h1>Advanced Conditionals (Сложные условные предложения)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Third Conditional (3-й тип)</h3>
+                    
+                    <div class="conditional-advanced-grid">
+                        <div class="cond-advanced-card">
+                            <div class="cond-title">🎭 Third Conditional</div>
+                            <div class="cond-formula">If + Past Perfect, would have + V3</div>
+                            
+                            <div class="example-box">
+                                <p><span class="highlight">If I had studied</span> harder, <span class="highlight">I would have passed</span> the exam.</p>
+                                <p style="font-size: 0.9rem;">(Если бы я учился усерднее, я бы сдал экзамен.)</p>
+                            </div>
+                            
+                            <p><strong>Использование:</strong> Сожаления о прошлом, нереальные ситуации в прошлом.</p>
+                            
+                            <div class="example-box" style="margin-top: 0.5rem;">
+                                <p><span class="highlight">If she hadn't missed</span> the bus, <span class="highlight">she wouldn't have been</span> late.</p>
+                                <p>(Если бы она не опоздала на автобус, она бы не опоздала.)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="cond-advanced-card">
+                            <div class="cond-title">🔄 Mixed Conditionals (Смешанный тип)</div>
+                            <p>Когда условие в прошлом, а результат в настоящем:</p>
+                            <div class="cond-formula">If + Past Perfect, would + infinitive</div>
+                            
+                            <div class="example-box">
+                                <p><span class="highlight">If I had taken</span> that job, <span class="highlight">I would be</span> rich now.</p>
+                                <p style="font-size: 0.9rem;">(Если бы я взял ту работу, я был бы сейчас богат.)</p>
+                            </div>
+                            
+                            <p>Или наоборот (условие в настоящем, результат в прошлом):</p>
+                            <div class="cond-formula">If + Past Simple, would have + V3</div>
+                            
+                            <div class="example-box">
+                                <p><span class="highlight">If I were</span> more careful, <span class="highlight">I wouldn't have made</span> that mistake.</p>
+                                <p style="font-size: 0.9rem;">(Если бы я был внимательнее, я бы не сделал ту ошибку.)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Wish / If only (Желания и сожаления)</h3>
+                    
+                    <div class="wish-card">
+                        <h4 style="color: var(--orange); margin-bottom: 1rem;">💭 Wish / If only</h4>
+                        
+                        <div class="wish-examples">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>О настоящем:</strong></p>
+                                <p><span class="highlight">I wish I were</span> taller.</p>
+                                <p>(Жаль, что я не выше ростом.)</p>
+                                <p><span class="highlight">If only I knew</span> the answer.</p>
+                                <p>(Если бы только я знал ответ.)</p>
+                            </div>
+                            
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>О прошлом:</strong></p>
+                                <p><span class="highlight">I wish I hadn't said</span> that.</p>
+                                <p>(Жаль, что я это сказал.)</p>
+                                <p><span class="highlight">If only I had studied</span> more.</p>
+                                <p>(Если бы только я учился больше.)</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1rem; background: white; padding: 1rem; border-radius: 10px;">
+                            <p><strong>О будущем (желание изменений):</strong></p>
+                            <p><span class="highlight">I wish you would stop</span> smoking.</p>
+                            <p>(Я бы хотел, чтобы ты бросил курить.)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Inversion in Conditionals (Инверсия в условных предложениях)</h3>
+                    
+                    <div class="inversion-card">
+                        <p>В формальном английском можно опустить "if" и сделать инверсию:</p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Обычная форма:</strong></p>
+                                <p>If I had known, I would have come.</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Инверсия:</strong></p>
+                                <p><span class="highlight">Had I known</span>, I would have come.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p>If he should call, tell him.</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><span class="highlight">Should he call</span>, tell him.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p>If it were not for you, I'd be lost.</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><span class="highlight">Were it not for you</span>, I'd be lost.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Unless, Provided, As long as</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div class="highlight">unless</div>
+                            <div>если не</div>
+                            <div><small>I'll go unless it rains.</small></div>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div class="highlight">provided (that)</div>
+                            <div>при условии что</div>
+                            <div><small>You can go provided you finish work.</small></div>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div class="highlight">as long as</div>
+                            <div>до тех пор пока</div>
+                            <div><small>You can stay as long as you're quiet.</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока (Conditionals vocabulary)</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">regret</span><span class="vocab-translation">сожалеть</span></div>
+                    <div class="vocab-card"><span class="vocab-word">wish</span><span class="vocab-translation">желать, жаль</span></div>
+                    <div class="vocab-card"><span class="vocab-word">if only</span><span class="vocab-translation">если бы только</span></div>
+                    <div class="vocab-card"><span class="vocab-word">provided that</span><span class="vocab-translation">при условии что</span></div>
+                    <div class="vocab-card"><span class="vocab-word">as long as</span><span class="vocab-translation">до тех пор пока</span></div>
+                    <div class="vocab-card"><span class="vocab-word">unless</span><span class="vocab-translation">если не</span></div>
+                    <div class="vocab-card"><span class="vocab-word">otherwise</span><span class="vocab-translation">иначе</span></div>
+                    <div class="vocab-card"><span class="vocab-word">in case</span><span class="vocab-translation">в случае если</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Third Conditional -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Third Conditional</h4>
+                    <p>If I ______ (know) about the party, I ______ (go).</p>
+                    <input type="text" class="exercise-input" id="ex1-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Wish -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Wish about present</h4>
+                    <p>I can't swim. → I wish I ______ swim.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Mixed Conditional -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Mixed Conditional</h4>
+                    <p>I didn't go to university, so I don't have a good job now.</p>
+                    <p>If I ______ (go) to university, I ______ (have) a good job now.</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Inversion -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Inversion</h4>
+                    <p>If I had known, I would have helped. → ______ known, I would have helped.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите первую часть с инверсией...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Жаль, что я не послушал совета мамы."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'had known would have gone' || answer === 'had known, would have gone';
+            showResult('ex1-result', isCorrect, '✅ Правильно! If I had known, I would have gone.', '❌ Неправильно. Third Conditional: had known, would have gone');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'could' || answer === 'were able to';
+            showResult('ex2-result', isCorrect, '✅ Правильно! I wish I could swim.', '❌ Неправильно. I wish + could (для способности)');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'had gone would have' || answer === 'had gone, would have';
+            showResult('ex3-result', isCorrect, '✅ Правильно! If I had gone to university, I would have a good job now.', '❌ Неправильно. Mixed: If + Past Perfect, would + infinitive');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'had i' || answer === 'had i known';
+            showResult('ex4-result', isCorrect, '✅ Правильно! Had I known, I would have helped.', '❌ Неправильно. Инверсия: Had I known...');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'i wish i had listened to my mother\'s advice',
+                'i wish i had listened to my mom\'s advice',
+                'if only i had listened to my mother\'s advice'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! I wish I had listened to my mother\'s advice.', '❌ Неправильно. Правильно: I wish I had listened to my mother\'s advice.');
+        }
+    </script>
+</body>
+</html>

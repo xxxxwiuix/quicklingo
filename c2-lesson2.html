@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Урок 2: Literary Analysis - Литературный анализ - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .literary-elements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .element-card {
+            background: linear-gradient(135deg, #f0f4c3 0%, #e6ee9c 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(175, 180, 43, 0.2);
+            border: 1px solid #cddc39;
+            transition: transform 0.3s;
+        }
+        
+        .element-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .element-card.blue {
+            background: linear-gradient(135deg, #b3e5fc 0%, #81d4fa 100%);
+            border-color: #03a9f4;
+        }
+        
+        .element-card.purple {
+            background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
+            border-color: #9c27b0;
+        }
+        
+        .element-card.orange {
+            background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+            border-color: #ff9800;
+        }
+        
+        .element-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            padding-bottom: 0.5rem;
+        }
+        
+        .element-definition {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .element-example {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        
+        .analysis-framework {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px dashed var(--navy);
+        }
+        
+        .framework-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .quotation-box {
+            background: var(--light-cream);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid var(--orange);
+        }
+        
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+        
+        .quote-source {
+            text-align: right;
+            color: var(--dark-navy);
+        }
+        
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .character-type {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .character-name {
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+        
+        .character-desc {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c2-lesson1.html" class="nav-arrow">←</a>
+                    <a href="c2-lesson3.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C2 • Урок 2</span>
+                <h1>Literary Analysis (Литературный анализ)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое литературный анализ?</h3>
+                    <p>Литературный анализ - это метод исследования и интерпретации художественного текста, при котором мы рассматриваем различные элементы произведения и их взаимодействие для создания общего смысла и эстетического воздействия.</p>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Основные элементы литературного анализа</h3>
+                    
+                    <div class="literary-elements">
+                        <!-- Plot -->
+                        <div class="element-card">
+                            <div class="element-title">📖 Plot (Сюжет)</div>
+                            <div class="element-definition">Последовательность событий в произведении</div>
+                            <div class="element-example">
+                                <strong>Exposition → Rising Action → Climax → Falling Action → Resolution</strong>
+                            </div>
+                        </div>
+                        
+                        <!-- Character -->
+                        <div class="element-card blue">
+                            <div class="element-title">👥 Character (Персонаж)</div>
+                            <div class="element-definition">Действующие лица произведения</div>
+                            <div class="character-grid" style="grid-template-columns: 1fr; margin: 0;">
+                                <div style="background: white; padding: 0.5rem; border-radius: 5px; margin: 0.3rem 0;">
+                                    <span class="highlight">Protagonist</span> - главный герой
+                                </div>
+                                <div style="background: white; padding: 0.5rem; border-radius: 5px; margin: 0.3rem 0;">
+                                    <span class="highlight">Antagonist</span> - противник
+                                </div>
+                                <div style="background: white; padding: 0.5rem; border-radius: 5px; margin: 0.3rem 0;">
+                                    <span class="highlight">Round character</span> - сложный персонаж
+                                </div>
+                                <div style="background: white; padding: 0.5rem; border-radius: 5px; margin: 0.3rem 0;">
+                                    <span class="highlight">Flat character</span> - простой персонаж
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Setting -->
+                        <div class="element-card purple">
+                            <div class="element-title">🏠 Setting (Место действия)</div>
+                            <div class="element-definition">Время и место, где происходит действие</div>
+                            <div class="element-example">
+                                "It was a dark and stormy night in Victorian London..."
+                            </div>
+                        </div>
+                        
+                        <!-- Theme -->
+                        <div class="element-card orange">
+                            <div class="element-title">🎯 Theme (Тема)</div>
+                            <div class="element-definition">Основная идея, центральный вопрос произведения</div>
+                            <div class="element-example">
+                                love, death, justice, freedom, betrayal, redemption
+                            </div>
+                        </div>
+                        
+                        <!-- Point of View -->
+                        <div class="element-card" style="background: linear-gradient(135deg, #d1c4e9 0%, #b39ddb 100%);">
+                            <div class="element-title">👁️ Point of View (Точка зрения)</div>
+                            <div class="element-definition">С чьей перспективы ведется повествование</div>
+                            <div style="background: white; padding: 0.5rem; border-radius: 10px; margin: 0.5rem 0;">
+                                First person (I), Third person limited, Third person omniscient
+                            </div>
+                        </div>
+                        
+                        <!-- Symbolism -->
+                        <div class="element-card" style="background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%);">
+                            <div class="element-title">🔮 Symbolism (Символизм)</div>
+                            <div class="element-definition">Использование символов для передачи идей</div>
+                            <div class="element-example">
+                                The green light in "The Great Gatsby" symbolizes hope and dreams
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Структура литературного анализа</h3>
+                    
+                    <div class="analysis-framework">
+                        <div class="framework-step">
+                            <div class="step-number">1</div>
+                            <div><strong>Introduction:</strong> Название произведения, автор, основная тема, тезис</div>
+                        </div>
+                        <div class="framework-step">
+                            <div class="step-number">2</div>
+                            <div><strong>Summary:</strong> Краткое изложение сюжета (очень сжато)</div>
+                        </div>
+                        <div class="framework-step">
+                            <div class="step-number">3</div>
+                            <div><strong>Analysis:</strong> Детальный разбор элементов (характеры, символы, стиль)</div>
+                        </div>
+                        <div class="framework-step">
+                            <div class="step-number">4</div>
+                            <div><strong>Evidence:</strong> Цитаты и примеры из текста</div>
+                        </div>
+                        <div class="framework-step">
+                            <div class="step-number">5</div>
+                            <div><strong>Conclusion:</strong> Выводы, подтверждение тезиса</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Пример анализа (The Great Gatsby)</h3>
+                    
+                    <div class="quotation-box">
+                        <div class="quote-text">"Gatsby believed in the green light, the orgastic future that year by year recedes before us."</div>
+                        <div class="quote-source">— F. Scott Fitzgerald, The Great Gatsby</div>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Анализ:</strong> Зеленый свет в романе Фицджеральда символизирует американскую мечту и недостижимость идеалов. Гэтсби тянется к нему, как к символу своей любви к Дейзи, но свет всегда остается далеким, как и его мечты. Этот образ подчеркивает главную тему романа — иллюзорность счастья в погоне за материальным успехом.</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Типы персонажей</h3>
+                    
+                    <div class="character-grid">
+                        <div class="character-type">
+                            <div class="character-name">Protagonist</div>
+                            <div class="character-desc">Главный герой, вокруг которого строится сюжет</div>
+                        </div>
+                        <div class="character-type">
+                            <div class="character-name">Antagonist</div>
+                            <div class="character-desc">Персонаж, противостоящий главному герою</div>
+                        </div>
+                        <div class="character-type">
+                            <div class="character-name">Foil</div>
+                            <div class="character-desc">Персонаж, оттеняющий качества главного героя</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> Хороший анализ не просто описывает, что происходит в тексте, но объясняет, КАК и ПОЧЕМУ автор использует те или иные приемы.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Literary Terms</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">protagonist</span><span class="vocab-translation">главный герой</span></div>
+                    <div class="vocab-card"><span class="vocab-word">antagonist</span><span class="vocab-translation">противник</span></div>
+                    <div class="vocab-card"><span class="vocab-word">climax</span><span class="vocab-translation">кульминация</span></div>
+                    <div class="vocab-card"><span class="vocab-word">foreshadowing</span><span class="vocab-translation">предзнаменование</span></div>
+                    <div class="vocab-card"><span class="vocab-word">flashback</span><span class="vocab-translation">воспоминание</span></div>
+                    <div class="vocab-card"><span class="vocab-word">motif</span><span class="vocab-translation">мотив</span></div>
+                    <div class="vocab-card"><span class="vocab-word">allegory</span><span class="vocab-translation">аллегория</span></div>
+                    <div class="vocab-card"><span class="vocab-word">irony</span><span class="vocab-translation">ирония</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Protagonist/Antagonist -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Кто такой антагонист?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="main"> Главный герой</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="opposes"> Персонаж, противостоящий главному герою</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="side"> Второстепенный персонаж</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Plot structure -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Что идет после кульминации?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex2" value="exposition"> Exposition</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="rising"> Rising action</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="falling"> Falling action</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Symbolism -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Что такое символизм?</h4>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Дайте определение...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Point of view -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Определите точку зрения</h4>
+                    <p>"I walked into the room and saw him sitting there."</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex4" value="first"> First person</label>
+                        <label class="radio-option"><input type="radio" name="ex4" value="third"> Third person</label>
+                        <label class="radio-option"><input type="radio" name="ex4" value="omniscient"> Omniscient</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Theme identification -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Какая тема в этом отрывке?</h4>
+                    <p>"It was the best of times, it was the worst of times..."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите тему...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'opposes';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Антагонист противостоит главному герою', '❌ Неправильно. Антагонист - персонаж, противостоящий главному герою');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'falling';
+            showResult('ex2-result', isCorrect, '✅ Правильно! После кульминации идет falling action (спад действия)', '❌ Неправильно. После кульминации - falling action');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase();
+            const isCorrect = answer.includes('symbol') || answer.includes('символ') || 
+                             (answer.includes('значение') && answer.includes('обозначает'));
+            showResult('ex3-result', isCorrect, '✅ Правильно! Символизм - использование символов для передачи идей', '❌ Неправильно. Символизм - это когда предметы или явления обозначают более глубокие идеи');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const selected = document.querySelector('input[name="ex4"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'first';
+            showResult('ex4-result', isCorrect, '✅ Правильно! Это first person (рассказ от первого лица)', '❌ Неправильно. Здесь используется "I" - это first person');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase();
+            const correctKeywords = ['contrast', 'duality', 'opposites', 'противопоставление', 'контраст'];
+            const isCorrect = correctKeywords.some(keyword => answer.includes(keyword));
+            showResult('ex5-result', isCorrect, '✅ Правильно! Тема - противопоставление, контраст, двойственность', '❌ Неправильно. Это знаменитое начало "A Tale of Two Cities" Диккенса о контрастах');
+        }
+    </script>
+</body>
+</html>

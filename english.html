@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Английский язык - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* Стили для карточек уроков с кнопками */
+.lesson-card {
+    background: var(--light-cream);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border-left: 4px solid var(--navy);
+    transition: transform 0.3s, border-left-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 280px; /* Фиксированная минимальная высота */
+}
+
+.lesson-card:hover {
+    transform: translateX(10px);
+    border-left-color: var(--orange);
+}
+
+.lesson-number {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.lesson-title {
+    font-size: 1.3rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.lesson-topics {
+    list-style: none;
+    font-size: 0.95rem;
+    color: var(--dark-navy);
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Занимает все доступное пространство */
+}
+
+.lesson-topics li {
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+}
+
+.lesson-topics li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-weight: bold;
+}
+
+/* Контейнер для кнопки */
+.lesson-btn-container {
+    margin-top: auto; /* Прижимает кнопку к низу */
+    padding-top: 1rem;
+}
+
+/* Стили для кнопки */
+.lesson-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(75, 96, 127, 0.2);
+    width: 100%; /* Кнопка на всю ширину карточки */
+    text-align: center;
+    cursor: pointer;
+}
+
+.lesson-btn span {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.btn-arrow {
+    transition: transform 0.3s ease;
+}
+
+.lesson-btn:hover {
+    background: var(--orange);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(243, 112, 30, 0.3);
+    border-color: var(--orange);
+}
+
+.lesson-btn:hover .btn-arrow {
+    transform: translateX(5px);
+}
+
+.lesson-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(243, 112, 30, 0.3);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .lesson-card {
+        min-height: 250px;
+        padding: 1.2rem;
+    }
+    
+    .lesson-title {
+        font-size: 1.2rem;
+    }
+    
+    .lesson-topics {
+        font-size: 0.9rem;
+    }
+    
+    .lesson-btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 480px) {
+    .lesson-card {
+        min-height: auto;
+    }
+}
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            color: var(--orange);
+        }
+        
+        .language-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark-navy) 100%);
+            color: var(--cream);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .language-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .language-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .levels-section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--navy);
+        }
+        
+        .level-container {
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(75, 96, 127, 0.1);
+        }
+        
+        .level-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--orange);
+        }
+        
+        .level-badge-large {
+            background: var(--orange);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .level-title {
+            font-size: 1.8rem;
+            color: var(--navy);
+        }
+        
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .lesson-card {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--navy);
+            transition: transform 0.3s;
+        }
+        
+        .lesson-card:hover {
+            transform: translateX(10px);
+            border-left-color: var(--orange);
+        }
+        
+        .lesson-number {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-title {
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-topics {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .lesson-topics li {
+            padding: 0.3rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        
+        .lesson-topics li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--orange);
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .language-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="language-hero">
+        <div class="container">
+            <h1>English</h1>
+            <p>Международный язык общения, бизнеса и науки</p>
+        </div>
+    </section>
+
+    <section class="levels-section">
+        <div class="container">
+            <a href="index.html" class="back-link">← Вернуться на главную</a>
+            
+            <!-- A1 Level -->
+<div class="level-container">
+    <div class="level-header">
+        <span class="level-badge-large">A1</span>
+        <h2 class="level-title">Начальный уровень</h2>
+    </div>
+    <div class="lessons-grid">
+        <div class="lesson-card">
+            <div class="lesson-number">Урок 1</div>
+            <h3 class="lesson-title">Приветствия и представление</h3>
+            <ul class="lesson-topics">
+                <li>Hello, Hi, Good morning</li>
+                <li>My name is...</li>
+                <li>Nice to meet you</li>
+            </ul>
+            <div class="lesson-btn-container">
+                <a href="a1-lesson1.html" class="lesson-btn">
+                    <span>Начать урок</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="lesson-card">
+            <div class="lesson-number">Урок 2</div>
+            <h3 class="lesson-title">Числа и дни недели</h3>
+            <ul class="lesson-topics">
+                <li>Числа 1-100</li>
+                <li>Дни недели и месяцы</li>
+                <li>Как сказать дату</li>
+                <li>Время (часы)</li>
+            </ul>
+            <div class="lesson-btn-container">
+                <a href="a1-lesson2.html" class="lesson-btn">
+                    <span>Начать урок</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="lesson-card">
+            <div class="lesson-number">Урок 3</div>
+            <h3 class="lesson-title">Семья и родственники</h3>
+            <ul class="lesson-topics">
+                <li>Mother, father, sister, brother</li>
+                <li>This is my family</li>
+                <li>Притяжательные местоимения</li>
+                <li>Простые предложения</li>
+            </ul>
+            <div class="lesson-btn-container">
+                <a href="a1-lesson3.html" class="lesson-btn">
+                    <span>Начать урок</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="lesson-card">
+            <div class="lesson-number">Урок 4</div>
+            <h3 class="lesson-title">Еда и напитки</h3>
+            <ul class="lesson-topics">
+                <li>Основные продукты</li>
+                <li>I like / I don't like</li>
+                <li>Would you like...?</li>
+                <li>В ресторане</li>
+            </ul>
+            <div class="lesson-btn-container">
+                <a href="a1-lesson4.html" class="lesson-btn">
+                    <span>Начать урок</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="lesson-card">
+            <div class="lesson-number">Урок 5</div>
+            <h3 class="lesson-title">Глагол to be</h3>
+            <ul class="lesson-topics">
+                <li>I am, You are, He/She is</li>
+                <li>Вопросы с to be</li>
+                <li>Отрицания</li>
+                <li>Where are you from?</li>
+            </ul>
+            <div class="lesson-btn-container">
+                <a href="a1-lesson5.html" class="lesson-btn">
+                    <span>Начать урок</span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- A2 Level -->
+            <div class="level-container">
+                <div class="level-header">
+                    <span class="level-badge-large">A2</span>
+                    <h2 class="level-title">Элементарный уровень</h2>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 1</div>
+                        <h3 class="lesson-title">Повседневные действия</h3>
+                        <ul class="lesson-topics">
+                            <li>Present Simple</li>
+                            <li>Распорядок дня</li>
+                            <li>Наречия частоты</li>
+                            <li>I usually wake up at 7</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="a2-lesson1.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 2</div>
+                        <h3 class="lesson-title">Прошедшее время</h3>
+                        <ul class="lesson-topics">
+                            <li>Past Simple</li>
+                            <li>Правильные глаголы -ed</li>
+                            <li>Неправильные глаголы</li>
+                            <li>Yesterday, last week</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="a2-lesson2.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 3</div>
+                        <h3 class="lesson-title">Планы и намерения</h3>
+                        <ul class="lesson-topics">
+                            <li>Going to</li>
+                            <li>Will для предсказаний</li>
+                            <li>Модальные глаголы</li>
+                            <li>I plan to travel</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="a2-lesson3.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 4</div>
+                        <h3 class="lesson-title">Покупки и деньги</h3>
+                        <ul class="lesson-topics">
+                            <li>В магазине</li>
+                            <li>How much is it?</li>
+                            <li>Can I try this on?</li>
+                            <li>I'd like to buy...</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="a2-lesson4.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 5</div>
+                        <h3 class="lesson-title">Погода и сезоны</h3>
+                        <ul class="lesson-topics">
+                            <li>Weather vocabulary</li>
+                            <li>It's sunny/rainy</li>
+                            <li>Seasons and months</li>
+                            <li>Temperature</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="a2-lesson5.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B1 Level -->
+            <div class="level-container">
+                <div class="level-header">
+                    <span class="level-badge-large">B1</span>
+                    <h2 class="level-title">Средний уровень</h2>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 1</div>
+                        <h3 class="lesson-title">Present Perfect</h3>
+                        <ul class="lesson-topics">
+                            <li>Have/has + V3</li>
+                            <li>Ever, never, just, already</li>
+                            <li>Since и for</li>
+                            <li>Жизненный опыт</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b1-lesson1.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 2</div>
+                        <h3 class="lesson-title">Условные предложения</h3>
+                        <ul class="lesson-topics">
+                            <li>First Conditional</li>
+                            <li>If + Present, will</li>
+                            <li>Second Conditional</li>
+                            <li>If I were you...</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b1-lesson2.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 3</div>
+                        <h3 class="lesson-title">Пассивный залог</h3>
+                        <ul class="lesson-topics">
+                            <li>Be + V3</li>
+                            <li>Present Passive</li>
+                            <li>Past Passive</li>
+                            <li>The book was written</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b1-lesson3.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 4</div>
+                        <h3 class="lesson-title">Reported Speech</h3>
+                        <ul class="lesson-topics">
+                            <li>Прямая и косвенная речь</li>
+                            <li>He said that...</li>
+                            <li>Изменение времен</li>
+                            <li>Questions in reported speech</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b1-lesson4.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 5</div>
+                        <h3 class="lesson-title">Phrasal Verbs</h3>
+                        <ul class="lesson-topics">
+                            <li>Get up, turn on, look for</li>
+                            <li>Separable and inseparable</li>
+                            <li>Context practice</li>
+                            <li>Common phrasal verbs</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b1-lesson5.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B2 Level -->
+            <div class="level-container">
+                <div class="level-header">
+                    <span class="level-badge-large">B2</span>
+                    <h2 class="level-title">Средне-продвинутый уровень</h2>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 1</div>
+                        <h3 class="lesson-title">Perfect Tenses</h3>
+                        <ul class="lesson-topics">
+                            <li>Present Perfect Continuous</li>
+                            <li>Past Perfect</li>
+                            <li>Future Perfect</li>
+                            <li>By the time...</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b2-lesson1.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 2</div>
+                        <h3 class="lesson-title">Advanced Conditionals</h3>
+                        <ul class="lesson-topics">
+                            <li>Third Conditional</li>
+                            <li>Mixed Conditionals</li>
+                            <li>Wish и If only</li>
+                            <li>I wish I had known</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b2-lesson2.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 3</div>
+                        <h3 class="lesson-title">Modals Advanced</h3>
+                        <ul class="lesson-topics">
+                            <li>Must have, can't have</li>
+                            <li>Should have done</li>
+                            <li>Speculation about past</li>
+                            <li>He must have forgotten</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b2-lesson3.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 4</div>
+                        <h3 class="lesson-title">Inversion</h3>
+                        <ul class="lesson-topics">
+                            <li>Hardly had I arrived</li>
+                            <li>Not only... but also</li>
+                            <li>No sooner... than</li>
+                            <li>Formal structures</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b2-lesson4.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 5</div>
+                        <h3 class="lesson-title">Academic Writing</h3>
+                        <ul class="lesson-topics">
+                            <li>Linking words</li>
+                            <li>Essay structure</li>
+                            <li>Formal vocabulary</li>
+                            <li>Argumentation</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="b2-lesson5.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C1 Level -->
+            <div class="level-container">
+                <div class="level-header">
+                    <span class="level-badge-large">C1</span>
+                    <h2 class="level-title">Продвинутый уровень</h2>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 1</div>
+                        <h3 class="lesson-title">Subjunctive Mood</h3>
+                        <ul class="lesson-topics">
+                            <li>I suggest he go</li>
+                            <li>It is important that...</li>
+                            <li>Formal subjunctive</li>
+                            <li>Mandative subjunctive</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c1-lesson1.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 2</div>
+                        <h3 class="lesson-title">Complex Sentences</h3>
+                        <ul class="lesson-topics">
+                            <li>Embedded clauses</li>
+                            <li>Cleft sentences</li>
+                            <li>Fronting</li>
+                            <li>Emphatic structures</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c1-lesson2.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 3</div>
+                        <h3 class="lesson-title">Idioms and Collocations</h3>
+                        <ul class="lesson-topics">
+                            <li>Business idioms</li>
+                            <li>Color idioms</li>
+                            <li>Verb + noun collocations</li>
+                            <li>Adjective + noun pairs</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c1-lesson3.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 4</div>
+                        <h3 class="lesson-title">Discourse Markers</h3>
+                        <ul class="lesson-topics">
+                            <li>Advanced connectors</li>
+                            <li>Concession and contrast</li>
+                            <li>Cause and effect</li>
+                            <li>Academic discourse</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c1-lesson4.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 5</div>
+                        <h3 class="lesson-title">Nuanced Vocabulary</h3>
+                        <ul class="lesson-topics">
+                            <li>Connotation and register</li>
+                            <li>Synonyms distinctions</li>
+                            <li>Formal vs informal</li>
+                            <li>Precision in meaning</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c1-lesson5.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C2 Level -->
+            <div class="level-container">
+                <div class="level-header">
+                    <span class="level-badge-large">C2</span>
+                    <h2 class="level-title">Владение в совершенстве</h2>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 1</div>
+                        <h3 class="lesson-title">Rhetorical Devices</h3>
+                        <ul class="lesson-topics">
+                            <li>Metaphor and simile</li>
+                            <li>Hyperbole and litotes</li>
+                            <li>Rhetorical questions</li>
+                            <li>Persuasive language</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c2-lesson1.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 2</div>
+                        <h3 class="lesson-title">Literary Analysis</h3>
+                        <ul class="lesson-topics">
+                            <li>Narrative techniques</li>
+                            <li>Character development</li>
+                            <li>Theme and symbolism</li>
+                            <li>Critical thinking</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c2-lesson2.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 3</div>
+                        <h3 class="lesson-title">Professional Communication</h3>
+                        <ul class="lesson-topics">
+                            <li>Negotiation language</li>
+                            <li>Diplomatic English</li>
+                            <li>Presentation skills</li>
+                            <li>Chairing meetings</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c2-lesson3.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 4</div>
+                        <h3 class="lesson-title">Language Varieties</h3>
+                        <ul class="lesson-topics">
+                            <li>Regional dialects</li>
+                            <li>Historical English</li>
+                            <li>Sociolects</li>
+                            <li>Language change</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c2-lesson4.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lesson-card">
+                        <div class="lesson-number">Урок 5</div>
+                        <h3 class="lesson-title">Your Personal Brand</h3>
+                        <ul class="lesson-topics">
+                            <li>LinkedIn profile</li>
+                            <li>Elevator pitch</li>
+                            <li>Networking skills</li>
+                            <li>Global opportunities</li>
+                        </ul>
+                        <div class="lesson-btn-container">
+                            <a href="c2-lesson5.html" class="lesson-btn">
+                                <span>Начать урок</span>
+                                <svg class="btn-arrow" viewBox="0 0 24 24" width="20" height="20">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+</body>
+</html>

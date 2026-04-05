@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 Урок 5: Глагол to be - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .conjugation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .conjugation-table th {
+            background: var(--navy);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .conjugation-table td {
+            padding: 1rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .conjugation-table tr:nth-child(even) {
+            background: var(--light-cream);
+        }
+        
+        .conjugation-table tr:hover {
+            background: #fff3e0;
+        }
+        
+        .formula-box {
+            background: var(--orange);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.3rem;
+            margin: 1rem 0;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .gap-select {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 2px solid var(--light-cream);
+            font-family: 'Inter', sans-serif;
+            margin: 0 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="a1-lesson4.html" class="nav-arrow">←</a>
+                    <a href="a2-lesson1.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">A1 • Урок 5</span>
+                <h1>Глагол to be (быть, находиться)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое глагол to be?</h3>
+                    <p>Глагол <span class="highlight">to be</span> - самый важный глагол в английском языке. Он означает "быть", "находиться", "являться". В русском языке мы часто его опускаем, но в английском он обязателен!</p>
+                    
+                    <div class="example-box">
+                        <p><strong>I am a student.</strong> - Я (есть) студент.</p>
+                        <p><strong>He is at home.</strong> - Он (находится) дома.</p>
+                        <p><strong>They are happy.</strong> - Они (есть) счастливы.</p>
+                    </div>
+                </div>
+
+                <div class="theory-block">
+                    <h3>Спряжение глагола to be</h3>
+                    
+                    <table class="conjugation-table">
+                        <tr>
+                            <th>Местоимение</th>
+                            <th>Форма глагола</th>
+                            <th>Сокращение</th>
+                            <th>Пример</th>
+                        </tr>
+                        <tr>
+                            <td><strong>I</strong> (я)</td>
+                            <td><span class="highlight">am</span></td>
+                            <td>I'm</td>
+                            <td>I'm a teacher</td>
+                        </tr>
+                        <tr>
+                            <td><strong>He / She / It</strong> (он/она/оно)</td>
+                            <td><span class="highlight">is</span></td>
+                            <td>he's / she's / it's</td>
+                            <td>She is a doctor</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You / We / They</strong> (ты/мы/они)</td>
+                            <td><span class="highlight">are</span></td>
+                            <td>you're / we're / they're</td>
+                            <td>We are friends</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="formula-box">
+                        ✅ I AM / HE IS / YOU ARE
+                    </div>
+                </div>
+
+                <div class="theory-block">
+                    <h3>Отрицательная форма</h3>
+                    <p>Чтобы сказать "не", добавляем частицу <span class="highlight">not</span> после глагола.</p>
+                    
+                    <table class="conjugation-table">
+                        <tr>
+                            <th>Полная форма</th>
+                            <th>Сокращение</th>
+                        </tr>
+                        <tr>
+                            <td>I am not</td>
+                            <td>I'm not</td>
+                        </tr>
+                        <tr>
+                            <td>He is not</td>
+                            <td>He isn't / He's not</td>
+                        </tr>
+                        <tr>
+                            <td>She is not</td>
+                            <td>She isn't / She's not</td>
+                        </tr>
+                        <tr>
+                            <td>It is not</td>
+                            <td>It isn't / It's not</td>
+                        </tr>
+                        <tr>
+                            <td>You are not</td>
+                            <td>You aren't / You're not</td>
+                        </tr>
+                        <tr>
+                            <td>We are not</td>
+                            <td>We aren't / We're not</td>
+                        </tr>
+                        <tr>
+                            <td>They are not</td>
+                            <td>They aren't / They're not</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="theory-block">
+                    <h3>Вопросительная форма</h3>
+                    <p>Чтобы задать вопрос, ставим глагол <span class="highlight">am/is/are</span> в начало предложения.</p>
+                    
+                    <div class="example-box">
+                        <p><strong>Утверждение:</strong> You are a student.</p>
+                        <p><strong>Вопрос:</strong> Are you a student?</p>
+                        <p><strong>Ответ:</strong> Yes, I am. / No, I'm not.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><strong>Утверждение:</strong> She is at home.</p>
+                        <p><strong>Вопрос:</strong> Is she at home?</p>
+                        <p><strong>Ответ:</strong> Yes, she is. / No, she isn't.</p>
+                    </div>
+                </div>
+
+                <div class="theory-block">
+                    <h3>Where are you from? (Откуда ты?)</h3>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">I am from Russia.</span> - Я из России.</p>
+                        <p><span class="highlight">He is from London.</span> - Он из Лондона.</p>
+                        <p><span class="highlight">Where are you from?</span> - Откуда ты?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Полезные слова</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">Student</span><span class="vocab-translation">студент</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Teacher</span><span class="vocab-translation">учитель</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Doctor</span><span class="vocab-translation">доктор</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Happy</span><span class="vocab-translation">счастливый</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Sad</span><span class="vocab-translation">грустный</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Tired</span><span class="vocab-translation">уставший</span></div>
+                    <div class="vocab-card"><span class="vocab-word">At home</span><span class="vocab-translation">дома</span></div>
+                    <div class="vocab-card"><span class="vocab-word">At work</span><span class="vocab-translation">на работе</span></div>
+                    <div class="vocab-card"><span class="vocab-word">From</span><span class="vocab-translation">из (откуда-то)</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Name</span><span class="vocab-translation">имя</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Вставьте am/is/are -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Вставьте правильную форму глагола to be</h4>
+                    <p>I ______ a student.</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be1" value="am"> am
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be1" value="is"> is
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be1" value="are"> are
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: He/She/It -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Выберите правильную форму</h4>
+                    <p>My sister ______ a doctor.</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be2" value="am"> am
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be2" value="is"> is
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be2" value="are"> are
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Отрицание -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Скажите, что это неправда</h4>
+                    <p>They are from London. (Они НЕ из Лондона)</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be3" value="not1"> They are from London
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be3" value="not2"> They aren't from London
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be3" value="not3"> They not from London
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Вопрос -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Задайте вопрос</h4>
+                    <p>You are happy. (Сделайте вопрос)</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Начните с Are...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Краткий ответ -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Дайте краткий ответ</h4>
+                    <p>Are you a teacher? (Да)</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be5" value="yes1"> Yes, I'm
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be5" value="yes2"> Yes, I am
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be5" value="yes3"> Yes, I is
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+
+                <!-- Упражнение 6: Множественное число -->
+                <div class="exercise-item" id="ex6">
+                    <h4>Упражнение 6: Выберите правильную форму</h4>
+                    <p>My friends ______ at home.</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be6" value="am"> am
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be6" value="is"> is
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be6" value="are"> are
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise6()">Проверить</button>
+                    <div class="exercise-result" id="ex6-result"></div>
+                </div>
+
+                <!-- Упражнение 7: Составьте предложение -->
+                <div class="exercise-item" id="ex7">
+                    <h4>Упражнение 7: Составьте предложение из слов</h4>
+                    <p>from / I / Russia / am</p>
+                    <input type="text" class="exercise-input" id="ex7-input" placeholder="Введите предложение...">
+                    <button class="exercise-btn" onclick="checkExercise7()">Проверить</button>
+                    <div class="exercise-result" id="ex7-result"></div>
+                </div>
+
+                <!-- Упражнение 8: Вопрос с where -->
+                <div class="exercise-item" id="ex8">
+                    <h4>Упражнение 8: Спросите "Откуда он?"</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be8" value="q1"> Where he is from?
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be8" value="q2"> Where is he from?
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be8" value="q3"> Where from is he?
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise8()">Проверить</button>
+                    <div class="exercise-result" id="ex8-result"></div>
+                </div>
+
+                <!-- Упражнение 9: Смешанное -->
+                <div class="exercise-item" id="ex9">
+                    <h4>Упражнение 9: Вставьте пропущенное слово</h4>
+                    <p>______ you tired? (Ты устал?)</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="be9" value="am"> Am
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be9" value="is"> Is
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="be9" value="are"> Are
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise9()">Проверить</button>
+                    <div class="exercise-result" id="ex9-result"></div>
+                </div>
+
+                <!-- Упражнение 10: Полный перевод -->
+                <div class="exercise-item" id="ex10">
+                    <h4>Упражнение 10: Переведите предложение</h4>
+                    <p>"Мы не дома"</p>
+                    <input type="text" class="exercise-input" id="ex10-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise10()">Проверить</button>
+                    <div class="exercise-result" id="ex10-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Функции для проверки упражнений
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="be1"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'am';
+            showResult('ex1-result', isCorrect, '✅ Правильно! I am a student', '❌ Неправильно. С I всегда используем am');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="be2"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'is';
+            showResult('ex2-result', isCorrect, '✅ Правильно! My sister - она (she), поэтому is', '❌ Неправильно. My sister = she, нужно is');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="be3"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'not2';
+            showResult('ex3-result', isCorrect, '✅ Правильно! They aren\'t from London', '❌ Неправильно. Отрицание: They aren\'t или They are not');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'are you happy?' || answer === 'are you happy';
+            showResult('ex4-result', isCorrect, '✅ Правильно! Are you happy?', '❌ Неправильно. Вопрос: Are you happy?');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const selected = document.querySelector('input[name="be5"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'yes2';
+            showResult('ex5-result', isCorrect, '✅ Правильно! Yes, I am (в кратком ответе нельзя сокращать I\'m)', '❌ Неправильно. Правильно: Yes, I am');
+        }
+
+        // Упражнение 6
+        function checkExercise6() {
+            const selected = document.querySelector('input[name="be6"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'are';
+            showResult('ex6-result', isCorrect, '✅ Правильно! My friends = they, поэтому are', '❌ Неправильно. My friends (они) - нужно are');
+        }
+
+        // Упражнение 7
+        function checkExercise7() {
+            const answer = document.getElementById('ex7-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'i am from russia' || answer === 'i am from russia.';
+            showResult('ex7-result', isCorrect, '✅ Правильно! I am from Russia', '❌ Неправильно. Правильно: I am from Russia');
+        }
+
+        // Упражнение 8
+        function checkExercise8() {
+            const selected = document.querySelector('input[name="be8"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'q2';
+            showResult('ex8-result', isCorrect, '✅ Правильно! Where is he from?', '❌ Неправильно. Правильный порядок: Where is he from?');
+        }
+
+        // Упражнение 9
+        function checkExercise9() {
+            const selected = document.querySelector('input[name="be9"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'are';
+            showResult('ex9-result', isCorrect, '✅ Правильно! Are you tired?', '❌ Неправильно. С you используем are');
+        }
+
+        // Упражнение 10
+        function checkExercise10() {
+            const answer = document.getElementById('ex10-input').value.trim().toLowerCase();
+            const correctAnswers = [
+                'we are not at home',
+                'we aren\'t at home',
+                'we are not home',
+                'we aren\'t home',
+                'we\'re not at home'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex10-result', isCorrect, '✅ Правильно! We are not at home', '❌ Неправильно. Правильно: We are not at home / We aren\'t at home');
+        }
+    </script>
+</body>
+</html>

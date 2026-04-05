@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Урок 3: Idioms and Collocations - Идиомы и коллокации - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .idiom-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .idiom-card {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.2);
+        }
+        
+        .idiom-card.blue {
+            background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+        }
+        
+        .idiom-card.green {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+        }
+        
+        .idiom-card.pink {
+            background: linear-gradient(135deg, #f8bbd0 0%, #f48fb1 100%);
+        }
+        
+        .idiom-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .idiom-list {
+            list-style: none;
+        }
+        
+        .idiom-list li {
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .idiom-meaning {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .collocation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .collocation-item {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .collocation-type {
+            background: var(--orange);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .business-idioms {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .color-idioms {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .color-item {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .color-item.red { background: #f44336; }
+        .color-item.blue { background: #2196f3; }
+        .color-item.green { background: #4caf50; }
+        .color-item.yellow { background: #ffc107; color: #333; }
+        .color-item.black { background: #212121; }
+        .color-item.white { background: #ffffff; color: #333; border: 1px solid #ddd; }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .collocation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-idioms {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c1-lesson2.html" class="nav-arrow">←</a>
+                    <a href="c1-lesson4.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C1 • Урок 3</span>
+                <h1>Idioms and Collocations (Идиомы и коллокации)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое идиомы?</h3>
+                    <p>Идиомы - это устойчивые выражения, значение которых нельзя понять из значений отдельных слов. Например, <span class="highlight">"it's raining cats and dogs"</span> означает не "идут кошки и собаки", а "льет как из ведра".</p>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Идиомы по темам</h3>
+                    
+                    <div class="idiom-categories">
+                        <div class="idiom-card">
+                            <div class="idiom-header">🐶 Animals</div>
+                            <ul class="idiom-list">
+                                <li>
+                                    <span class="highlight">Let the cat out of the bag</span>
+                                    <span class="idiom-meaning">выдать секрет</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Hold your horses</span>
+                                    <span class="idiom-meaning">притормози, не спеши</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">When pigs fly</span>
+                                    <span class="idiom-meaning">никогда (когда рак на горе свистнет)</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Kill two birds with one stone</span>
+                                    <span class="idiom-meaning">убить двух зайцев одним выстрелом</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="idiom-card blue">
+                            <div class="idiom-header">🍽️ Food</div>
+                            <ul class="idiom-list">
+                                <li>
+                                    <span class="highlight">Piece of cake</span>
+                                    <span class="idiom-meaning">легко (как дважды два)</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Spill the beans</span>
+                                    <span class="idiom-meaning">разболтать секрет</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Not my cup of tea</span>
+                                    <span class="idiom-meaning">не мое (не нравится)</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Apple of my eye</span>
+                                    <span class="idiom-meaning">зеница ока, любимый человек</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="idiom-card green">
+                            <div class="idiom-header">💪 Body</div>
+                            <ul class="idiom-list">
+                                <li>
+                                    <span class="highlight">Keep an eye on</span>
+                                    <span class="idiom-meaning">присматривать за</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Cost an arm and a leg</span>
+                                    <span class="idiom-meaning">стоить целое состояние</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Pull someone's leg</span>
+                                    <span class="idiom-meaning">разыгрывать кого-то</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Play it by ear</span>
+                                    <span class="idiom-meaning">действовать по обстоятельствам</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="idiom-card pink">
+                            <div class="idiom-header">💰 Money</div>
+                            <ul class="idiom-list">
+                                <li>
+                                    <span class="highlight">Break the bank</span>
+                                    <span class="idiom-meaning">разориться</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Make ends meet</span>
+                                    <span class="idiom-meaning">сводить концы с концами</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Foot the bill</span>
+                                    <span class="idiom-meaning">оплатить счет</span>
+                                </li>
+                                <li>
+                                    <span class="highlight">Feel like a million dollars</span>
+                                    <span class="idiom-meaning">чувствовать себя отлично</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+    <h3>Color Idioms (Идиомы с цветами)</h3>
+    
+    <div class="color-idioms" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0;">
+        <!-- Red - нежный розовый -->
+        <div style="background: linear-gradient(135deg, #ffd1d1 0%, #ffb6b6 100%); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 10px 20px rgba(255, 182, 193, 0.3);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌸</div>
+            <div style="font-weight: 700; color: #b23b3b; font-size: 1.3rem; margin-bottom: 0.5rem;">red tape</div>
+            <div style="color: #8b3a3a; font-size: 0.95rem; font-style: italic;">бюрократия, волокита</div>
+            <div style="margin-top: 1rem; background: rgba(255,255,255,0.5); padding: 0.5rem; border-radius: 10px; font-size: 0.9rem;">
+                "Dealing with government red tape is frustrating."
+            </div>
+        </div>
+        
+        <!-- Blue - нежный голубой -->
+        <div style="background: linear-gradient(135deg, #d4e6ff 0%, #b8d5ff 100%); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 10px 20px rgba(176, 196, 222, 0.3);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💙</div>
+            <div style="font-weight: 700; color: #2c4f7c; font-size: 1.3rem; margin-bottom: 0.5rem;">feel blue</div>
+            <div style="color: #2c4f7c; font-size: 0.95rem; font-style: italic;">грустить, хандрить</div>
+            <div style="margin-top: 1rem; background: rgba(255,255,255,0.5); padding: 0.5rem; border-radius: 10px; font-size: 0.9rem;">
+                "She's been feeling blue since he left."
+            </div>
+        </div>
+        
+        <!-- Green - нежный мятный -->
+        <div style="background: linear-gradient(135deg, #d0f0e3 0%, #b8e2d1 100%); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 10px 20px rgba(152, 251, 152, 0.3);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌿</div>
+            <div style="font-weight: 700; color: #2d6a4f; font-size: 1.3rem; margin-bottom: 0.5rem;">green with envy</div>
+            <div style="color: #2d6a4f; font-size: 0.95rem; font-style: italic;">позеленеть от зависти</div>
+            <div style="margin-top: 1rem; background: rgba(255,255,255,0.5); padding: 0.5rem; border-radius: 10px; font-size: 0.9rem;">
+                "She was green with envy when she saw my new car."
+            </div>
+        </div>
+        
+        <!-- Yellow - нежный персиковый -->
+        <div style="background: linear-gradient(135deg, #fff2cc 0%, #ffe5b4 100%); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 10px 20px rgba(255, 218, 185, 0.3);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🍑</div>
+            <div style="font-weight: 700; color: #b27a3d; font-size: 1.3rem; margin-bottom: 0.5rem;">yellow-bellied</div>
+            <div style="color: #b27a3d; font-size: 0.95rem; font-style: italic;">трусливый</div>
+            <div style="margin-top: 1rem; background: rgba(255,255,255,0.5); padding: 0.5rem; border-radius: 10px; font-size: 0.9rem;">
+                "He's too yellow-bellied to confront her."
+            </div>
+        </div>
+        
+        <!-- Purple - нежный лавандовый -->
+        <div style="background: linear-gradient(135deg, #e9d4ff 0%, #d9b8ff 100%); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 10px 20px rgba(216, 191, 216, 0.3);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔮</div>
+            <div style="font-weight: 700; color: #5e4b8c; font-size: 1.3rem; margin-bottom: 0.5rem;">purple prose</div>
+            <div style="color: #5e4b8c; font-size: 0.95rem; font-style: italic;">витиеватый стиль</div>
+            <div style="margin-top: 1rem; background: rgba(255,255,255,0.5); padding: 0.5rem; border-radius: 10px; font-size: 0.9rem;">
+                "The novel is full of purple prose."
+            </div>
+        </div>
+        
+        <!-- Pink - нежный розовый -->
+        <div style="background: linear-gradient(135deg, #ffe0f0 0%, #ffcce0 100%); border-radius: 20px; padding: 1.5rem; text-align: center; box-shadow: 0 10px 20px rgba(255, 182, 193, 0.3);">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎀</div>
+            <div style="font-weight: 700; color: #b34e7a; font-size: 1.3rem; margin-bottom: 0.5rem;">tickled pink</div>
+            <div style="color: #b34e7a; font-size: 0.95rem; font-style: italic;">очень довольный</div>
+            <div style="margin-top: 1rem; background: rgba(255,255,255,0.5); padding: 0.5rem; border-radius: 10px; font-size: 0.9rem;">
+                "I was tickled pink by the surprise party."
+            </div>
+        </div>
+    </div>
+</div>
+                
+                <div class="theory-block">
+                    <h3>Business Idioms (Бизнес идиомы)</h3>
+                    
+                    <div class="business-idioms">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <span class="highlight">Think outside the box</span>
+                                <small>мыслить нестандартно</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <span class="highlight">Get the ball rolling</span>
+                                <small>начать процесс</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <span class="highlight">Back to the drawing board</span>
+                                <small>начать с нуля</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <span class="highlight">Raise the bar</span>
+                                <small>повысить стандарты</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <span class="highlight">Cut corners</span>
+                                <small>экономить (в ущерб качеству)</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <span class="highlight">On the same page</span>
+                                <small>быть на одной волне</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Collocations (Коллокации)</h3>
+                    <p>Коллокации - это слова, которые часто встречаются вместе. Знание коллокаций делает речь естественной.</p>
+                    
+                    <div class="collocation-grid">
+                        <div class="collocation-item">
+                            <span class="collocation-type">adj+noun</span>
+                            <span class="highlight">heavy rain</span> (сильный дождь)
+                        </div>
+                        <div class="collocation-item">
+                            <span class="collocation-type">adj+noun</span>
+                            <span class="highlight">strong coffee</span> (крепкий кофе)
+                        </div>
+                        <div class="collocation-item">
+                            <span class="collocation-type">verb+noun</span>
+                            <span class="highlight">make a decision</span> (принять решение)
+                        </div>
+                        <div class="collocation-item">
+                            <span class="collocation-type">verb+noun</span>
+                            <span class="highlight">do homework</span> (делать домашку)
+                        </div>
+                        <div class="collocation-item">
+                            <span class="collocation-type">adv+adj</span>
+                            <span class="highlight">highly successful</span> (очень успешный)
+                        </div>
+                        <div class="collocation-item">
+                            <span class="collocation-type">adv+adj</span>
+                            <span class="highlight">bitterly cold</span> (ужасно холодно)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Tip:</strong> Учите идиомы и коллокации в контексте, а не списком. Смотрите примеры использования в фильмах и книгах.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Common Idioms</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">break a leg</span><span class="vocab-translation">ни пуха ни пера</span></div>
+                    <div class="vocab-card"><span class="vocab-word">hit the sack</span><span class="vocab-translation">отправиться спать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">once in a blue moon</span><span class="vocab-translation">очень редко</span></div>
+                    <div class="vocab-card"><span class="vocab-word">call it a day</span><span class="vocab-translation">закончить на сегодня</span></div>
+                    <div class="vocab-card"><span class="vocab-word">under the weather</span><span class="vocab-translation">плохо себя чувствовать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">cut somebody some slack</span><span class="vocab-translation">дать поблажку</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Match idiom -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Что означает "piece of cake"?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="difficult"> трудное дело</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="easy"> легкое дело</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="delicious"> вкусное</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Animal idiom -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Закончите идиому</h4>
+                    <p>Don't tell anyone! Don't let the ______ out of the bag.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите животное...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Color idiom -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Выберите правильный цвет</h4>
+                    <p>He was jealous - he was green with ______.</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="envy"> envy</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="jealousy"> jealousy</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="both"> оба варианта</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Collocation -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Правильная коллокация</h4>
+                    <p>I need to ______ a decision by Friday.</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex4" value="do"> do</label>
+                        <label class="radio-option"><input type="radio" name="ex4" value="make"> make</label>
+                        <label class="radio-option"><input type="radio" name="ex4" value="take"> take</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод идиомы -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Этот экзамен был легким." (используйте идиому)</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод с идиомой...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'easy';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Piece of cake = легко', '❌ Неправильно. Piece of cake означает "легкое дело"');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'cat';
+            showResult('ex2-result', isCorrect, '✅ Правильно! Let the cat out of the bag', '❌ Неправильно. Идиома: let the cat out of the bag');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'envy';
+            showResult('ex3-result', isCorrect, '✅ Правильно! Green with envy', '❌ Неправильно. Правильно: green with envy');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const selected = document.querySelector('input[name="ex4"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'make';
+            showResult('ex4-result', isCorrect, '✅ Правильно! Make a decision', '❌ Неправильно. Правильная коллокация: make a decision');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'the exam was a piece of cake',
+                'it was a piece of cake',
+                'that exam was a piece of cake'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! The exam was a piece of cake.', '❌ Неправильно. Идиома "a piece of cake"');
+        }
+    </script>
+</body>
+</html>

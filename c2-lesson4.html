@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Урок 4: Language Varieties - Языковые разновидности - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .dialect-map {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .dialect-card {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.2);
+            text-align: center;
+        }
+        
+        .dialect-card.us {
+            background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+        }
+        
+        .dialect-card.uk {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+        }
+        
+        .dialect-card.au {
+            background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+        }
+        
+        .flag-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .dialect-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .dialect-example {
+            background: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-style: italic;
+            margin: 0.5rem 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .comparison-table th {
+            background: var(--navy);
+            color: white;
+            padding: 1rem;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--light-cream);
+        }
+        
+        .historical-timeline {
+            position: relative;
+            padding: 2rem 0;
+            margin: 3rem 0;
+        }
+        
+        .timeline-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #ff5722 0%, #ff9800 50%, #ffc107 100%);
+            position: relative;
+            border-radius: 2px;
+        }
+        
+        .timeline-point {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--orange);
+            border-radius: 50%;
+            top: -6px;
+            cursor: help;
+        }
+        
+        .timeline-point:hover::after {
+            content: attr(data-year);
+            position: absolute;
+            top: -30px;
+            left: -20px;
+            background: var(--navy);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        
+        .timeline-label {
+            position: absolute;
+            top: 20px;
+            font-size: 0.8rem;
+            color: var(--dark-navy);
+        }
+        
+        .sociolect-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .sociolect-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 2px solid var(--light-cream);
+        }
+        
+        .sociolect-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sociolect-example {
+            background: var(--light-cream);
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            font-style: italic;
+        }
+        
+        .slang-showcase {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .slang-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .slang-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .slang-word {
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.3rem;
+        }
+        
+        .slang-meaning {
+            font-size: 0.85rem;
+            color: var(--dark-navy);
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dialect-map {
+                grid-template-columns: 1fr;
+            }
+            
+            .sociolect-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slang-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c2-lesson3.html" class="nav-arrow">←</a>
+                    <a href="c2-lesson5.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C2 • Урок 4</span>
+                <h1>Language Varieties (Языковые разновидности)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Региональные диалекты (Regional Dialects)</h3>
+                    
+                    <div class="dialect-map">
+                        <div class="dialect-card us">
+                            <div class="flag-icon">🇺🇸</div>
+                            <div class="dialect-name">American English</div>
+                            <div class="dialect-example">"I guess" - "I suppose"</div>
+                            <div class="dialect-example">"truck" vs "lorry"</div>
+                            <div class="dialect-example">"apartment" vs "flat"</div>
+                        </div>
+                        
+                        <div class="dialect-card uk">
+                            <div class="flag-icon">🇬🇧</div>
+                            <div class="dialect-name">British English</div>
+                            <div class="dialect-example">"I reckon" - "I think"</div>
+                            <div class="dialect-example">"lift" vs "elevator"</div>
+                            <div class="dialect-example">"boot" vs "trunk"</div>
+                        </div>
+                        
+                        <div class="dialect-card au">
+                            <div class="flag-icon">🇦🇺</div>
+                            <div class="dialect-name">Australian English</div>
+                            <div class="dialect-example">"G'day mate!"</div>
+                            <div class="dialect-example">"barbie" - barbecue</div>
+                            <div class="dialect-example">"arvo" - afternoon</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Сравнение диалектов</h3>
+                    
+                    <table class="comparison-table">
+                        <tr>
+                            <th>American</th>
+                            <th>British</th>
+                            <th>Australian</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>apartment</td>
+                            <td>flat</td>
+                            <td>unit</td>
+                            <td>квартира</td>
+                        </tr>
+                        <tr>
+                            <td>elevator</td>
+                            <td>lift</td>
+                            <td>lift</td>
+                            <td>лифт</td>
+                        </tr>
+                        <tr>
+                            <td>truck</td>
+                            <td>lorry</td>
+                            <td>truck</td>
+                            <td>грузовик</td>
+                        </tr>
+                        <tr>
+                            <td>fall</td>
+                            <td>autumn</td>
+                            <td>autumn</td>
+                            <td>осень</td>
+                        </tr>
+                        <tr>
+                            <td>vacation</td>
+                            <td>holiday</td>
+                            <td>holiday</td>
+                            <td>отпуск</td>
+                        </tr>
+                        <tr>
+                            <td>sidewalk</td>
+                            <td>pavement</td>
+                            <td>footpath</td>
+                            <td>тротуар</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Историческое развитие языка</h3>
+                    
+                    <div class="historical-timeline">
+                        <div class="timeline-bar">
+                            <div class="timeline-point" style="left: 10%;" data-year="450 AD"></div>
+                            <div class="timeline-point" style="left: 30%;" data-year="1066"></div>
+                            <div class="timeline-point" style="left: 50%;" data-year="1500"></div>
+                            <div class="timeline-point" style="left: 70%;" data-year="1755"></div>
+                            <div class="timeline-point" style="left: 90%;" data-year="Present"></div>
+                        </div>
+                        <div style="position: relative; height: 40px;">
+                            <span class="timeline-label" style="left: 5%;">Old English</span>
+                            <span class="timeline-label" style="left: 25%;">Middle English</span>
+                            <span class="timeline-label" style="left: 45%;">Early Modern</span>
+                            <span class="timeline-label" style="left: 75%;">Modern English</span>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">Old English:</span> "Hwæt! We Gardena in geardagum" (Beowulf)</p>
+                        <p><span class="highlight">Middle English:</span> "Whan that Aprille with his shoures soote" (Chaucer)</p>
+                        <p><span class="highlight">Early Modern:</span> "To be, or not to be, that is the question" (Shakespeare)</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Социолекты (Social Varieties)</h3>
+                    
+                    <div class="sociolect-grid">
+                        <div class="sociolect-card">
+                            <div class="sociolect-title">👔 Professional</div>
+                            <div class="sociolect-example">"We need to leverage our core competencies"</div>
+                            <div class="sociolect-example">"Let's circle back on this"</div>
+                        </div>
+                        
+                        <div class="sociolect-card">
+                            <div class="sociolect-title">🎓 Academic</div>
+                            <div class="sociolect-example">"The empirical evidence suggests..."</div>
+                            <div class="sociolect-example">"This paper will examine..."</div>
+                        </div>
+                        
+                        <div class="sociolect-card">
+                            <div class="sociolect-title">👥 Youth</div>
+                            <div class="sociolect-example">"That's lit!" (круто)</div>
+                            <div class="sociolect-example">"No cap" (без шуток)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Сленг (Slang)</h3>
+                    
+                    <div class="slang-showcase">
+                        <h4 style="color: #7b1fa2; margin-bottom: 1rem;">🔥 Современный сленг</h4>
+                        
+                        <div class="slang-grid">
+                            <div class="slang-item">
+                                <div class="slang-word">GOAT</div>
+                                <div class="slang-meaning">Greatest Of All Time</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">ghost</div>
+                                <div class="slang-meaning">игнорировать, исчезнуть</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">salty</div>
+                                <div class="slang-meaning">обиженный, злой</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">bet</div>
+                                <div class="slang-meaning">договорились, конечно</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">cringe</div>
+                                <div class="slang-meaning">испанский стыд</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">slay</div>
+                                <div class="slang-meaning">делать отлично</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">vibe</div>
+                                <div class="slang-meaning">атмосфера, настроение</div>
+                            </div>
+                            <div class="slang-item">
+                                <div class="slang-word">flex</div>
+                                <div class="slang-meaning">хвастаться</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Pidgin и Creole языки</h3>
+                    
+                    <div style="background: linear-gradient(135deg, #d1c4e9 0%, #b39ddb 100%); border-radius: 20px; padding: 2rem;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div style="background: white; padding: 1.5rem; border-radius: 15px;">
+                                <h4 style="color: #6a1b9a;">Pidgin</h4>
+                                <p>Упрощенный язык для общения между группами без общего языка</p>
+                                <div class="example-box">
+                                    "Me go market" (I'm going to the market)
+                                </div>
+                            </div>
+                            <div style="background: white; padding: 1.5rem; border-radius: 15px;">
+                                <h4 style="color: #6a1b9a;">Creole</h4>
+                                <p>Pidgin, ставший родным языком для нового поколения</p>
+                                <div class="example-box">
+                                    Haitian Creole, Jamaican Patois
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> Все языковые разновидности равноценны с лингвистической точки зрения. Нет "правильных" или "неправильных" диалектов - есть разные контексты использования.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Language Varieties Vocabulary</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">dialect</span><span class="vocab-translation">диалект</span></div>
+                    <div class="vocab-card"><span class="vocab-word">accent</span><span class="vocab-translation">акцент</span></div>
+                    <div class="vocab-card"><span class="vocab-word">sociolect</span><span class="vocab-translation">социолект</span></div>
+                    <div class="vocab-card"><span class="vocab-word">idiolect</span><span class="vocab-translation">идиолект</span></div>
+                    <div class="vocab-card"><span class="vocab-word">jargon</span><span class="vocab-translation">жаргон</span></div>
+                    <div class="vocab-card"><span class="vocab-word">slang</span><span class="vocab-translation">сленг</span></div>
+                    <div class="vocab-card"><span class="vocab-word">pidgin</span><span class="vocab-translation">пиджин</span></div>
+                    <div class="vocab-card"><span class="vocab-word">creole</span><span class="vocab-translation">креольский</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: US vs UK -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Что говорят в США?</h4>
+                    <p>В Великобритании говорят "flat". Как скажут в США?</p>
+                    <input type="text" class="exercise-input" id="ex1-input" placeholder="Введите американский вариант...">
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Australian slang -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Что значит "barbie"?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex2" value="doll"> Кукла</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="bbq"> Барбекю</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="beach"> Пляж</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Historical English -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Какой период?</h4>
+                    <p>"To be, or not to be" - это:</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="old"> Old English</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="middle"> Middle English</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="early"> Early Modern English</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Modern slang -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Что значит "GOAT"?</h4>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите значение...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Pidgin vs Creole -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Разница между пиджин и креольским?</h4>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Объясните разницу...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'apartment';
+            showResult('ex1-result', isCorrect, '✅ Правильно! В США говорят "apartment"', '❌ Неправильно. В США - "apartment"');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'bbq';
+            showResult('ex2-result', isCorrect, '✅ Правильно! "Barbie" в Австралии - барбекю', '❌ Неправильно. "Barbie" - это барбекю');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'early';
+            showResult('ex3-result', isCorrect, '✅ Правильно! Это Early Modern English (Шекспир)', '❌ Неправильно. Это Early Modern English');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer.includes('greatest of all time') || answer.includes('величайший');
+            showResult('ex4-result', isCorrect, '✅ Правильно! GOAT = Greatest Of All Time', '❌ Неправильно. GOAT = Greatest Of All Time');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase();
+            const isCorrect = answer.includes('родной') || answer.includes('native') || 
+                              (answer.includes('pidgin') && answer.includes('creole'));
+            showResult('ex5-result', isCorrect, '✅ Правильно! Pidgin - упрощенный язык для общения, Creole - становится родным', '❌ Неправильно. Pidgin - временный, Creole - становится родным языком');
+        }
+    </script>
+</body>
+</html>

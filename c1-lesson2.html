@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Урок 2: Complex Sentences - Сложные предложения - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .sentence-tree {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .tree-node {
+            background: var(--navy);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .tree-node.main {
+            background: var(--orange);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(243, 112, 30, 0.3);
+        }
+        
+        .tree-node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 20px;
+            height: 2px;
+            background: var(--navy);
+        }
+        
+        .tree-node:last-child::after {
+            display: none;
+        }
+        
+        .clause-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .clause-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 6px solid;
+            transition: transform 0.3s;
+        }
+        
+        .clause-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .clause-card.noun {
+            border-left-color: #9c27b0;
+        }
+        
+        .clause-card.adjective {
+            border-left-color: #4caf50;
+        }
+        
+        .clause-card.adverb {
+            border-left-color: #ff9800;
+        }
+        
+        .clause-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .clause-example {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            font-style: italic;
+            margin: 1rem 0;
+        }
+        
+        .cleft-sentence {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .cleft-examples {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .cleft-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        
+        .fronting-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .sentence-tree {
+                flex-direction: column;
+            }
+            
+            .tree-node::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c1-lesson1.html" class="nav-arrow">←</a>
+                    <a href="c1-lesson3.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C1 • Урок 2</span>
+                <h1>Complex Sentences (Сложные предложения)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Типы придаточных предложений</h3>
+                    
+                    <div class="clause-types">
+                        <div class="clause-card noun">
+                            <div class="clause-title">📝 Noun Clauses (Придаточные подлежащные)</div>
+                            <div class="clause-example">
+                                <span class="highlight">What he said</span> surprised me.
+                            </div>
+                            <p>Функционируют как существительное (подлежащее, дополнение).</p>
+                            <p><small>То, что он сказал, удивило меня.</small></p>
+                        </div>
+                        
+                        <div class="clause-card adjective">
+                            <div class="clause-title">🎨 Adjective Clauses (Relative Clauses)</div>
+                            <div class="clause-example">
+                                The man <span class="highlight">who lives next door</span> is a doctor.
+                            </div>
+                            <p>Определяют существительное (как прилагательное).</p>
+                            <p><small>Мужчина, который живет по соседству, - врач.</small></p>
+                        </div>
+                        
+                        <div class="clause-card adverb">
+                            <div class="clause-title">⏱️ Adverb Clauses</div>
+                            <div class="clause-example">
+                                <span class="highlight">When he arrived</span>, we had dinner.
+                            </div>
+                            <p>Показывают время, причину, условие (как наречие).</p>
+                            <p><small>Когда он приехал, мы поужинали.</small></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Embedded Clauses (Вложенные предложения)</h3>
+                    
+                    <div class="sentence-tree">
+                        <div class="tree-node main">Main Clause</div>
+                        <div class="tree-node">Embedded Clause 1</div>
+                        <div class="tree-node">Embedded Clause 2</div>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">I believe [that she knows [what you did]].</span></p>
+                        <p>(Я верю, что она знает, что ты сделал.)</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">The fact [that he denied [having seen her]] is suspicious.</span></p>
+                        <p>(Тот факт, что он отрицал, что видел ее, подозрителен.)</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Cleft Sentences (Эмфатические конструкции)</h3>
+                    
+                    <div class="cleft-sentence">
+                        <h4 style="color: #0277bd; margin-bottom: 1rem;">🔍 Выделение информации</h4>
+                        
+                        <p><strong>Обычное предложение:</strong> John bought a car yesterday.</p>
+                        
+                        <div class="cleft-examples">
+                            <div class="cleft-item">
+                                <p><span class="highlight">It was John who</span> bought a car yesterday.</p>
+                                <small>(Именно Джон купил машину вчера.)</small>
+                            </div>
+                            <div class="cleft-item">
+                                <p><span class="highlight">It was a car that</span> John bought yesterday.</p>
+                                <small>(Именно машину купил Джон вчера.)</small>
+                            </div>
+                            <div class="cleft-item">
+                                <p><span class="highlight">It was yesterday that</span> John bought a car.</p>
+                                <small>(Именно вчера Джон купил машину.)</small>
+                            </div>
+                            <div class="cleft-item">
+                                <p><span class="highlight">What John bought was</span> a car.</p>
+                                <small>(Что купил Джон, так это машину.)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Fronting (Вынесение в начало)</h3>
+                    
+                    <div class="fronting-box">
+                        <h4 style="color: #ef6c00; margin-bottom: 1rem;">⬆️ Эмфатическое вынесение</h4>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Normal:</strong> I don't like him at all.</p>
+                                <p><span class="highlight">Him</span> I don't like at all.</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Normal:</strong> She sang beautifully.</p>
+                                <p><span class="highlight">Beautifully</span> she sang.</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Normal:</strong> He is a genius.</p>
+                                <p><span class="highlight">A genius</span> he is.</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Normal:</strong> We will never surrender.</p>
+                                <p><span class="highlight">Never</span> will we surrender.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Reduced Clauses (Сокращенные придаточные)</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>Full:</strong> <span class="highlight">While I was walking</span> home, I saw an accident.</p>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>Reduced:</strong> <span class="highlight">While walking</span> home, I saw an accident.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>Full:</strong> The man <span class="highlight">who is sitting</span> there is my brother.</p>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>Reduced:</strong> The man <span class="highlight">sitting</span> there is my brother.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> В сложных предложениях следите за согласованием времен и логическими связями между частями.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Complex Sentence Markers</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">who/whom</span><span class="vocab-translation">который (о людях)</span></div>
+                    <div class="vocab-card"><span class="vocab-word">which/that</span><span class="vocab-translation">который (о предметах)</span></div>
+                    <div class="vocab-card"><span class="vocab-word">whose</span><span class="vocab-translation">чей</span></div>
+                    <div class="vocab-card"><span class="vocab-word">where</span><span class="vocab-translation">где</span></div>
+                    <div class="vocab-card"><span class="vocab-word">when</span><span class="vocab-translation">когда</span></div>
+                    <div class="vocab-card"><span class="vocab-word">why</span><span class="vocab-translation">почему</span></div>
+                    <div class="vocab-card"><span class="vocab-word">what</span><span class="vocab-translation">то, что</span></div>
+                    <div class="vocab-card"><span class="vocab-word">that</span><span class="vocab-translation">что</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Noun Clause -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Noun Clause</h4>
+                    <p>______ (Что она сказала) made me cry.</p>
+                    <input type="text" class="exercise-input" id="ex1-input" placeholder="Введите придаточное...">
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Relative Clause -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Relative Clause</h4>
+                    <p>The woman ______ (которая живет рядом) is a teacher.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите придаточное...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Cleft Sentence -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Cleft Sentence</h4>
+                    <p>Mary bought the dress yesterday. (выделите Mary)</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Начните с It was...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Reduced Clause -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Reduced Clause</h4>
+                    <p>The man who is standing there → The man ______ there.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите сокращенную форму...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Именно вчера я встретил своего старого друга."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод (cleft sentence)...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'what she said' || answer === 'what she said.';
+            showResult('ex1-result', isCorrect, '✅ Правильно! What she said made me cry.', '❌ Неправильно. Noun clause: What she said');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'who lives next door' || answer === 'that lives next door';
+            showResult('ex2-result', isCorrect, '✅ Правильно! The woman who lives next door is a teacher.', '❌ Неправильно. Relative clause: who lives next door');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const isCorrect = answer === 'it was mary who bought the dress yesterday';
+            showResult('ex3-result', isCorrect, '✅ Правильно! It was Mary who bought the dress yesterday.', '❌ Неправильно. Правильно: It was Mary who bought the dress yesterday.');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'standing';
+            showResult('ex4-result', isCorrect, '✅ Правильно! The man standing there.', '❌ Неправильно. Reduced: standing');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'it was yesterday that i met my old friend',
+                'it was yesterday that i met my old friend.'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! It was yesterday that I met my old friend.', '❌ Неправильно. Правильно: It was yesterday that I met my old friend.');
+        }
+    </script>
+</body>
+</html>

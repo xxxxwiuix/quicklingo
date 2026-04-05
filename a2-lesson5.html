@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2 Урок 5: Погода и сезоны - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .seasons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .season-card {
+            background: var(--light-cream);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .season-name {
+            font-weight: 700;
+            color: var(--orange);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .season-months {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .weather-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .weather-item {
+            background: var(--light-cream);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .seasons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="a2-lesson4.html" class="nav-arrow">←</a>
+                    <a href="b1-lesson1.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">A2 • Урок 5</span>
+                <h1>Погода и сезоны</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Сезоны (Seasons)</h3>
+                    <div class="seasons">
+                        <div class="season-card">
+                            <div class="season-name">Spring</div>
+                            <div class="season-months">March, April, May</div>
+                            <div>весна</div>
+                        </div>
+                        <div class="season-card">
+                            <div class="season-name">Summer</div>
+                            <div class="season-months">June, July, August</div>
+                            <div>лето</div>
+                        </div>
+                        <div class="season-card">
+                            <div class="season-name">Autumn / Fall</div>
+                            <div class="season-months">September, October, November</div>
+                            <div>осень</div>
+                        </div>
+                        <div class="season-card">
+                            <div class="season-name">Winter</div>
+                            <div class="season-months">December, January, February</div>
+                            <div>зима</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Погода (Weather)</h3>
+                    <p>Чтобы описать погоду, мы используем конструкцию <span class="highlight">It is + прилагательное</span> или <span class="highlight">It is + глагол-ing</span>.</p>
+                    
+                    <div class="weather-icons">
+                        <span class="weather-item">☀️ sunny (солнечно)</span>
+                        <span class="weather-item">☁️ cloudy (облачно)</span>
+                        <span class="weather-item">🌧️ rainy (дождливо)</span>
+                        <span class="weather-item">❄️ snowy (снежно)</span>
+                        <span class="weather-item">🌬️ windy (ветрено)</span>
+                        <span class="weather-item">🌫️ foggy (туманно)</span>
+                        <span class="weather-item">⛈️ stormy (грозово)</span>
+                        <span class="weather-item">🌈 rainbow (радуга)</span>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">It's sunny</span> today. (Сегодня солнечно.)</p>
+                        <p><span class="highlight">It's raining</span> outside. (На улице идет дождь.)</p>
+                        <p><span class="highlight">It's snowing</span> in Moscow. (В Москве идет снег.)</p>
+                        <p><span class="highlight">It's very cold</span> in winter. (Зимой очень холодно.)</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+    <h3>Temperature (Температура)</h3>
+    
+    <!-- Красивый термометр-градиент -->
+    <div style="background: linear-gradient(145deg, #1e3c72 0%, #2a5298 100%); border-radius: 30px; padding: 2rem; margin: 1.5rem 0; color: white;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <!-- Термометр -->
+                <div style="position: relative; width: 60px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 30px; overflow: hidden; border: 2px solid rgba(255,255,255,0.3);">
+                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 70%; background: linear-gradient(0deg, #ff6b6b 0%, #ffd93d 50%, #6bcf7f 100%); border-radius: 30px;"></div>
+                    <div style="position: absolute; bottom: 70%; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: white; border-radius: 50%; border: 2px solid var(--orange);"></div>
+                </div>
+                
+                <div>
+                    <div style="font-size: 3rem; font-weight: 700; line-height: 1;">+25°</div>
+                    <div style="opacity: 0.8;">warm / тепло</div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 1.5rem;">🥵</div>
+                    <div style="font-weight: 600;">hot</div>
+                    <div style="font-size: 0.8rem;">жарко</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 1.5rem;">😊</div>
+                    <div style="font-weight: 600;">warm</div>
+                    <div style="font-size: 0.8rem;">тепло</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 1.5rem;">😐</div>
+                    <div style="font-weight: 600;">cool</div>
+                    <div style="font-size: 0.8rem;">прохладно</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 20px; text-align: center;">
+                    <div style="font-size: 1.5rem;">🥶</div>
+                    <div style="font-weight: 600;">cold</div>
+                    <div style="font-size: 0.8rem;">холодно</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Карточки с температурами -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
+        <div style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); border-radius: 20px; padding: 1.5rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div style="font-size: 2.5rem; font-weight: 700;">+30°</div>
+            <div style="font-size: 1.5rem; margin: 0.5rem 0;">Hot</div>
+            <div style="opacity: 0.9;">It's very hot today.</div>
+            <div style="font-size: 0.9rem; margin-top: 1rem;">Сегодня очень жарко.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); border-radius: 20px; padding: 1.5rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div style="font-size: 2.5rem; font-weight: 700;">+20°</div>
+            <div style="font-size: 1.5rem; margin: 0.5rem 0;">Warm</div>
+            <div style="opacity: 0.9;">It's warm and sunny.</div>
+            <div style="font-size: 0.9rem; margin-top: 1rem;">Тепло и солнечно.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); border-radius: 20px; padding: 1.5rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div style="font-size: 2.5rem; font-weight: 700;">+10°</div>
+            <div style="font-size: 1.5rem; margin: 0.5rem 0;">Cool</div>
+            <div style="opacity: 0.9;">It's cool and windy.</div>
+            <div style="font-size: 0.9rem; margin-top: 1rem;">Прохладно и ветрено.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); border-radius: 20px; padding: 1.5rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div style="font-size: 2.5rem; font-weight: 700;">0°</div>
+            <div style="font-size: 1.5rem; margin: 0.5rem 0;">Cold</div>
+            <div style="opacity: 0.9;">It's cold outside.</div>
+            <div style="font-size: 0.9rem; margin-top: 1rem;">На улице холодно.</div>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #a6c0fe 0%, #f68084 100%); border-radius: 20px; padding: 1.5rem; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div style="font-size: 2.5rem; font-weight: 700;">-10°</div>
+            <div style="font-size: 1.5rem; margin: 0.5rem 0;">Freezing</div>
+            <div style="opacity: 0.9;">It's freezing!</div>
+            <div style="font-size: 0.9rem; margin-top: 1rem;">Морозно!</div>
+        </div>
+    </div>
+    
+    <!-- Полезные фразы о температуре -->
+    <div style="background: var(--light-cream); border-radius: 20px; padding: 1.5rem; margin-top: 1.5rem;">
+        <h4 style="color: var(--navy); margin-bottom: 1rem;">🌡️ Useful phrases</h4>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div style="background: white; padding: 1rem; border-radius: 12px;">
+                <span class="highlight">What's the temperature?</span>
+                <div style="color: var(--dark-navy); font-size: 0.9rem;">Какая температура?</div>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 12px;">
+                <span class="highlight">It's 25 degrees.</span>
+                <div style="color: var(--dark-navy); font-size: 0.9rem;">25 градусов.</div>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 12px;">
+                <span class="highlight">It's below zero.</span>
+                <div style="color: var(--dark-navy); font-size: 0.9rem;">Ниже нуля.</div>
+            </div>
+            <div style="background: white; padding: 1rem; border-radius: 12px;">
+                <span class="highlight">It's above zero.</span>
+                <div style="color: var(--dark-navy); font-size: 0.9rem;">Выше нуля.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока (Погода)</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">weather</span><span class="vocab-translation">погода</span></div>
+                    <div class="vocab-card"><span class="vocab-word">rain</span><span class="vocab-translation">дождь</span></div>
+                    <div class="vocab-card"><span class="vocab-word">snow</span><span class="vocab-translation">снег</span></div>
+                    <div class="vocab-card"><span class="vocab-word">wind</span><span class="vocab-translation">ветер</span></div>
+                    <div class="vocab-card"><span class="vocab-word">cloud</span><span class="vocab-translation">облако</span></div>
+                    <div class="vocab-card"><span class="vocab-word">sun</span><span class="vocab-translation">солнце</span></div>
+                    <div class="vocab-card"><span class="vocab-word">umbrella</span><span class="vocab-translation">зонт</span></div>
+                    <div class="vocab-card"><span class="vocab-word">forecast</span><span class="vocab-translation">прогноз</span></div>
+                    <div class="vocab-card"><span class="vocab-word">thunder</span><span class="vocab-translation">гром</span></div>
+                    <div class="vocab-card"><span class="vocab-word">lightning</span><span class="vocab-translation">молния</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Сезоны -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Какой сезон?</h4>
+                    <p>December, January, February - это:</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="spring"> Spring</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="summer"> Summer</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="autumn"> Autumn</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="winter"> Winter</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Погода -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Какая погода?</h4>
+                    <p>The sun is shining. It's ______.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите прилагательное...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: It is... -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Закончите предложение</h4>
+                    <p>На улице идет дождь. ______ .</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="it rain"> It rain</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="it's raining"> It's raining</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="it rainy"> It rainy</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Температура -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Как сказать?</h4>
+                    <p>"Сегодня 30 градусов. Очень жарко."</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Любимая погода -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Я люблю, когда солнечно и тепло."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'winter';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Это Winter (зима)', '❌ Неправильно. December, January, February - это Winter');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'sunny';
+            showResult('ex2-result', isCorrect, '✅ Правильно! Sunny (солнечно)', '❌ Неправильно. Солнечно по-английски - sunny');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === "it's raining";
+            showResult('ex3-result', isCorrect, '✅ Правильно! It\'s raining', '❌ Неправильно. Правильно: It\'s raining');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'it is 30 degrees it is very hot',
+                'it\'s 30 degrees it\'s very hot',
+                'today it is 30 degrees it is very hot',
+                'today it\'s 30 degrees it\'s very hot'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex4-result', isCorrect, '✅ Правильно! It\'s 30 degrees. It\'s very hot.', '❌ Неправильно. Правильно: It\'s 30 degrees. It\'s very hot.');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'i like it when it is sunny and warm',
+                'i like it when it\'s sunny and warm',
+                'i love it when it is sunny and warm',
+                'i love it when it\'s sunny and warm'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! I like it when it\'s sunny and warm.', '❌ Неправильно. Правильно: I like it when it\'s sunny and warm.');
+        }
+    </script>
+</body>
+</html>

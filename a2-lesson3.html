@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2 Урок 3: Планы и намерения - To be going to - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .table-future {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .table-future th {
+            background: var(--navy);
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        
+        .table-future td {
+            padding: 0.8rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .table-future tr:nth-child(even) {
+            background: var(--light-cream);
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="a2-lesson2.html" class="nav-arrow">←</a>
+                    <a href="a2-lesson4.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">A2 • Урок 3</span>
+                <h1>Планы и намерения: To be going to</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Конструкция "to be going to"</h3>
+                    <p>Мы используем <span class="highlight">to be going to</span>, чтобы говорить о:</p>
+                    <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                        <li><strong>Планах и намерениях</strong> на будущее (I'm going to visit Paris next summer.)</li>
+                        <li><strong>Предсказаниях</strong>, основанных на очевидных фактах (Look at the clouds! It's going to rain.)</li>
+                    </ul>
+                    
+                    <table class="table-future">
+                        <tr><th>Форма</th><th>Пример</th></tr>
+                        <tr><td>I am going to + глагол</td><td>I am going to study tonight.</td></tr>
+                        <tr><td>He/She/It is going to + глагол</td><td>She is going to buy a new car.</td></tr>
+                        <tr><td>You/We/They are going to + глагол</td><td>We are going to have a party.</td></tr>
+                    </table>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">I'm going to start</span> a new job next week. (Я собираюсь начать новую работу на следующей неделе.)</p>
+                        <p><span class="highlight">She's going to study</span> medicine at university. (Она собирается изучать медицину в университете.)</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Отрицания и вопросы с "going to"</h3>
+                    
+                    <h4>Отрицания (not going to):</h4>
+                    <div class="example-box">
+                        <p>I'm <span class="highlight">not going to watch</span> TV tonight. (Я не собираюсь смотреть телевизор сегодня вечером.)</p>
+                        <p>They <span class="highlight">aren't going to come</span> to the party. (Они не собираются приходить на вечеринку.)</p>
+                    </div>
+                    
+                    <h4>Вопросы (Am/Is/Are + подлежащее + going to):</h4>
+                    <div class="example-box">
+                        <p><span class="highlight">Are you going to travel</span> this summer? (Ты собираешься путешествовать этим летом?)</p>
+                        <p><span class="highlight">What is she going to do</span> tomorrow? (Что она собирается делать завтра?)</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Will vs. Going to</h3>
+                    <table class="table-future">
+                        <tr><th>Will</th><th>Going to</th></tr>
+                        <tr><td>Спонтанные решения, принятые в момент речи</td><td>Заранее обдуманные планы и намерения</td></tr>
+                        <tr><td>Предсказания, основанные на мнении (I think...)</td><td>Предсказания, основанные на очевидных фактах</td></tr>
+                        <tr><td>"The phone is ringing. I'll answer it."</td><td>"I'm going to visit my grandmother on Sunday."</td></tr>
+                    </table>
+                    
+                    <div class="note">
+                        <p><strong>Запомните:</strong> "Going to" - это всегда про намерение или очевидное будущее.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока (Планы)</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">plan</span><span class="vocab-translation">план</span></div>
+                    <div class="vocab-card"><span class="vocab-word">intention</span><span class="vocab-translation">намерение</span></div>
+                    <div class="vocab-card"><span class="vocab-word">tomorrow</span><span class="vocab-translation">завтра</span></div>
+                    <div class="vocab-card"><span class="vocab-word">next week</span><span class="vocab-translation">на следующей неделе</span></div>
+                    <div class="vocab-card"><span class="vocab-word">next month</span><span class="vocab-translation">в следующем месяце</span></div>
+                    <div class="vocab-card"><span class="vocab-word">next year</span><span class="vocab-translation">в следующем году</span></div>
+                    <div class="vocab-card"><span class="vocab-word">this weekend</span><span class="vocab-translation">в эти выходные</span></div>
+                    <div class="vocab-card"><span class="vocab-word">tonight</span><span class="vocab-translation">сегодня вечером</span></div>
+                    <div class="vocab-card"><span class="vocab-word">in the future</span><span class="vocab-translation">в будущем</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Форма to be -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Вставьте правильную форму глагола to be</h4>
+                    <p>She ______ going to buy a new dress.</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="am"> am</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="is"> is</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="are"> are</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Составьте предложение -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Составьте предложение</h4>
+                    <p>they / visit / their grandparents / next weekend</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите предложение...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Отрицание -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Сделайте предложение отрицательным</h4>
+                    <p>I am going to watch TV tonight.</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите отрицание...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Вопрос -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Задайте вопрос</h4>
+                    <p>Спросите друга, собирается ли он путешествовать этим летом.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите вопрос...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Посмотри на небо! Будет дождь."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'is';
+            showResult('ex1-result', isCorrect, '✅ Правильно! She IS going to...', '❌ Неправильно. She требует форму is');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const isCorrect = answer === 'they are going to visit their grandparents next weekend';
+            showResult('ex2-result', isCorrect, '✅ Правильно! They are going to visit...', '❌ Неправильно. Правильно: They are going to visit their grandparents next weekend.');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const isCorrect = answer === 'i am not going to watch tv tonight' || answer === 'i\'m not going to watch tv tonight';
+            showResult('ex3-result', isCorrect, '✅ Правильно! I am not going to watch TV tonight.', '❌ Неправильно. Правильно: I am not going to watch TV tonight.');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'are you going to travel this summer',
+                'are you going to travel this summer?'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex4-result', isCorrect, '✅ Правильно! Are you going to travel this summer?', '❌ Неправильно. Правильно: Are you going to travel this summer?');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'look at the sky it is going to rain',
+                'look at the sky it\'s going to rain',
+                'look at the sky it is going to rain.'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! Look at the sky! It\'s going to rain.', '❌ Неправильно. Правильно: Look at the sky! It\'s going to rain.');
+        }
+    </script>
+</body>
+</html>

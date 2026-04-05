@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLingo - Английский язык</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--orange);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-cream) 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--dark-navy);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .hero-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--navy);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: var(--cream);
+            font-size: 2.5rem;
+            font-weight: 700;
+            border: 4px solid var(--orange);
+        }
+        
+        /* Language Cards */
+        .languages-section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--dark-navy);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Single Language Card */
+        .english-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(75, 96, 127, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .english-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(75, 96, 127, 0.2);
+            border-color: var(--orange);
+        }
+        
+        .language-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .language-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--navy);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .language-title {
+            font-size: 2.5rem;
+            color: var(--navy);
+        }
+        
+        .language-subtitle {
+            color: var(--dark-navy);
+            font-size: 1rem;
+        }
+        
+        .language-description {
+            color: var(--dark-navy);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .features-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--dark-navy);
+        }
+        
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--orange);
+            font-weight: bold;
+        }
+        
+        .levels {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .level-badge {
+            background: var(--light-cream);
+            color: var(--navy);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 1px solid var(--navy);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--cream);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+            font-size: 1.2rem;
+        }
+        
+        .btn:hover {
+            background: var(--orange);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Features Section */
+        .features-section {
+            background: var(--navy);
+            padding: 5rem 0;
+            color: var(--cream);
+        }
+        
+        .features-section .section-title {
+            color: var(--cream);
+        }
+        
+        .features-section .section-subtitle {
+            color: var(--cream);
+            opacity: 0.8;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--cream);
+        }
+        
+        .feature-item p {
+            color: var(--cream);
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .language-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .language-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="#levels">Уровни</a></li>
+                    <li><a href="#features">Преимущества</a></li>
+                    <li><a href="english.html">Уроки</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-icon">EN</div>
+            <h1>Английский язык<br>с QuickLingo</h1>
+            <p>Освойте английский от начального до продвинутого уровня со структурированной программой обучения</p>
+        </div>
+    </section>
+
+    <section class="languages-section" id="levels">
+        <div class="container">
+            <h2 class="section-title">Английский язык</h2>
+            <p class="section-subtitle">6 уровней сложности: от A1 (начальный) до C2 (продвинутый)</p>
+            
+            <div class="english-card">
+                <div class="language-header">
+                    <div class="language-icon">EN</div>
+                    <div>
+                        <h3 class="language-title">English</h3>
+                        <p class="language-subtitle">Английский язык</p>
+                    </div>
+                </div>
+                <p class="language-description">Международный язык общения, бизнеса и науки. Откройте двери в мировое сообщество с нашим полным курсом английского языка. 30 уроков для освоения уровней с подробным объяснением грамматики, лексики и практическими упражнениями.</p>
+                
+                <h4 style="margin-bottom: 1rem; color: var(--navy);">Что вы получите:</h4>
+                <ul class="features-list">
+                    <li>30 уроков</li>
+                    <li>Грамматика и лексика</li>
+                    <li>Практические диалоги</li>
+                    <li>Упражнения с ответами</li>
+                </ul>
+                
+                <h4 style="margin-bottom: 1rem; color: var(--navy);">Уровни:</h4>
+                <div class="levels">
+                    <span class="level-badge">A1 - Начальный</span>
+                    <span class="level-badge">A2 - Элементарный</span>
+                    <span class="level-badge">B1 - Средний</span>
+                    <span class="level-badge">B2 - Выше среднего</span>
+                    <span class="level-badge">C1 - Продвинутый</span>
+                    <span class="level-badge">C2 - Профессиональный</span>
+                </div>
+                
+                <a href="english.html" class="btn">Начать обучение</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="container">
+            <h2 class="section-title">Как работает QuickLingo</h2>
+            <p class="section-subtitle">Эффективная методика изучения английского языка</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📖</div>
+                    <h3>Структурированные уроки</h3>
+                    <p>30 уроков на каждом уровне с четким прогрессом от простого к сложному</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📝</div>
+                    <h3>Грамматика и лексика</h3>
+                    <p>Полное объяснение правил и ключевая лексика для каждого уровня</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Практические примеры</h3>
+                    <p>Реальные диалоги и упражнения для закрепления материала</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="languages-section" id="levels-detail">
+        <div class="container">
+            <h2 class="section-title">Программа обучения</h2>
+            <p class="section-subtitle">Детальное описание уровней английского языка</p>
+            
+            <div style="display: grid; gap: 2rem; margin-top: 3rem;">
+                <div style="background: white; border-radius: 20px; padding: 2rem; border-left: 6px solid var(--orange);">
+                    <h3 style="color: var(--navy); margin-bottom: 0.5rem;">A1 — Начальный уровень (Beginner)</h3>
+                    <p style="color: var(--dark-navy); margin-bottom: 1rem;">Для тех, кто никогда не изучал английский. Научитесь представляться, говорить о себе, заказывать еду и понимать простые фразы.</p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">алфавит</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">глагол to be</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">числительные</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">приветствия</span>
+                    </div>
+                </div>
+                
+                <div style="background: white; border-radius: 20px; padding: 2rem; border-left: 6px solid var(--orange);">
+                    <h3 style="color: var(--navy); margin-bottom: 0.5rem;">A2 — Элементарный уровень (Elementary)</h3>
+                    <p style="color: var(--dark-navy); margin-bottom: 1rem;">Расширяем словарный запас, учимся говорить о прошлом и будущем, описывать людей и места.</p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">Present Simple</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">Past Simple</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">Future (going to)</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">прилагательные</span>
+                    </div>
+                </div>
+                
+                <div style="background: white; border-radius: 20px; padding: 2rem; border-left: 6px solid var(--orange);">
+                    <h3 style="color: var(--navy); margin-bottom: 0.5rem;">B1 — Средний уровень (Intermediate)</h3>
+                    <p style="color: var(--dark-navy); margin-bottom: 1rem;">Уверенное общение в большинстве ситуаций, умение выражать мнение, писать письма и понимать основную информацию.</p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">Present Perfect</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">модальные глаголы</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">сравнения</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">пассивный залог</span>
+                    </div>
+                </div>
+                
+                <div style="background: white; border-radius: 20px; padding: 2rem; border-left: 6px solid var(--orange);">
+                    <h3 style="color: var(--navy); margin-bottom: 0.5rem;">B2 — Выше среднего (Upper-Intermediate)</h3>
+                    <p style="color: var(--dark-navy); margin-bottom: 1rem;">Свободное общение с носителями, понимание сложных текстов, умение аргументировать свою точку зрения.</p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">Conditionals</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">косвенная речь</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">фразовые глаголы</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">инверсия</span>
+                    </div>
+                </div>
+                
+                <div style="background: white; border-radius: 20px; padding: 2rem; border-left: 6px solid var(--orange);">
+                    <h3 style="color: var(--navy); margin-bottom: 0.5rem;">C1 — Продвинутый (Advanced)</h3>
+                    <p style="color: var(--dark-navy); margin-bottom: 1rem;">Беглое, практически свободное владение языком, понимание подтекста, идиом, сложных текстов.</p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">идиомы</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">академическое письмо</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">wish/if only</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">эвфемизмы</span>
+                    </div>
+                </div>
+                
+                <div style="background: white; border-radius: 20px; padding: 2rem; border-left: 6px solid var(--orange);">
+                    <h3 style="color: var(--navy); margin-bottom: 0.5rem;">C2 — Профессиональный (Proficient)</h3>
+                    <p style="color: var(--dark-navy); margin-bottom: 1rem;">Владение на уровне образованного носителя языка. Понимание всех стилей и регистров речи.</p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">архаизмы</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">юридический английский</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">диалекты</span>
+                        <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem;">стилистика</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+</body>
+</html>

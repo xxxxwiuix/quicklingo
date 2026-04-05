@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Урок 5: Academic Writing - Академическое письмо - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .essay-structure {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .structure-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 2px solid;
+            text-align: center;
+        }
+        
+        .structure-card.intro {
+            border-color: #4CAF50;
+        }
+        
+        .structure-card.body {
+            border-color: #FF9800;
+        }
+        
+        .structure-card.conclusion {
+            border-color: #f44336;
+        }
+        
+        .essay-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .essay-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .essay-content {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .linking-words {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .linking-category {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1rem;
+        }
+        
+        .category-title {
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        
+        .word-list {
+            list-style: none;
+        }
+        
+        .word-list li {
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+        }
+        
+        .formal-informal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .informal-box {
+            background: #ffebee;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .formal-box {
+            background: #e8f5e9;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .example-pair {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+        }
+        
+        .arrow-icon {
+            color: var(--orange);
+            font-weight: 700;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .essay-structure {
+                grid-template-columns: 1fr;
+            }
+            
+            .linking-words {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .formal-informal {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="b2-lesson4.html" class="nav-arrow">←</a>
+                    <a href="c1-lesson1.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">B2 • Урок 5</span>
+                <h1>Academic Writing (Академическое письмо)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Структура эссе (Essay Structure)</h3>
+                    
+                    <div class="essay-structure">
+                        <div class="structure-card intro">
+                            <div class="essay-number">1</div>
+                            <div class="essay-title">INTRODUCTION</div>
+                            <div class="essay-content">
+                                • Hook (крючок)<br>
+                                • Background (контекст)<br>
+                                • Thesis statement (тезис)
+                            </div>
+                        </div>
+                        
+                        <div class="structure-card body">
+                            <div class="essay-number">2-4</div>
+                            <div class="essay-title">BODY PARAGRAPHS</div>
+                            <div class="essay-content">
+                                • Topic sentence<br>
+                                • Evidence (доказательства)<br>
+                                • Explanation (объяснение)<br>
+                                • Link to next
+                            </div>
+                        </div>
+                        
+                        <div class="structure-card conclusion">
+                            <div class="essay-number">5</div>
+                            <div class="essay-title">CONCLUSION</div>
+                            <div class="essay-content">
+                                • Restate thesis<br>
+                                • Summarize points<br>
+                                • Final thought
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Связующие слова (Linking Words)</h3>
+                    
+                    <div class="linking-words">
+                        <div class="linking-category">
+                            <div class="category-title">➕ Addition</div>
+                            <ul class="word-list">
+                                <li>furthermore</li>
+                                <li>moreover</li>
+                                <li>in addition</li>
+                                <li>also</li>
+                                <li>as well as</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="linking-category">
+                            <div class="category-title">⚖️ Contrast</div>
+                            <ul class="word-list">
+                                <li>however</li>
+                                <li>nevertheless</li>
+                                <li>on the other hand</li>
+                                <li>although</li>
+                                <li>despite</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="linking-category">
+                            <div class="category-title">🎯 Cause/Effect</div>
+                            <ul class="word-list">
+                                <li>therefore</li>
+                                <li>consequently</li>
+                                <li>as a result</li>
+                                <li>thus</li>
+                                <li>hence</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="linking-category">
+                            <div class="category-title">📌 Examples</div>
+                            <ul class="word-list">
+                                <li>for example</li>
+                                <li>for instance</li>
+                                <li>such as</li>
+                                <li>namely</li>
+                                <li>in particular</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Формальная vs Неформальная лексика</h3>
+                    
+                    <div class="formal-informal">
+                        <div class="informal-box">
+                            <h4 style="color: #c62828; margin-bottom: 1rem;">🗣️ Informal</h4>
+                            <div class="example-pair">
+                                <span>kids</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">children</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>a lot of</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">numerous</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>get</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">obtain/receive</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>thing</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">aspect/issue</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>good</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">beneficial</span>
+                            </div>
+                        </div>
+                        
+                        <div class="formal-box">
+                            <h4 style="color: #2e7d32; margin-bottom: 1rem;">📝 Formal</h4>
+                            <div class="example-pair">
+                                <span>bad</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">detrimental</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>show</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">demonstrate</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>help</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">facilitate</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>need</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">require</span>
+                            </div>
+                            <div class="example-pair">
+                                <span>say</span>
+                                <span class="arrow-icon">→</span>
+                                <span style="color: #2e7d32; font-weight: 500;">state/claim</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Пример эссе (Sample Essay)</h3>
+                    
+                    <div style="background: var(--light-cream); border-radius: 20px; padding: 2rem; margin: 1.5rem 0;">
+                        <h4 style="color: var(--orange);">Topic: Should students wear uniforms?</h4>
+                        
+                        <div style="margin-top: 1rem;">
+                            <p><span class="highlight">Introduction:</span> The debate over school uniforms has been ongoing for decades. While some argue that uniforms restrict individuality, others believe they promote equality and discipline.</p>
+                            
+                            <p style="margin-top: 1rem;"><span class="highlight">Body Paragraph 1:</span> On the one hand, uniforms can reduce social pressure. <span class="highlight">For instance</span>, students from different economic backgrounds wear the same clothes, which minimizes bullying based on appearance.</p>
+                            
+                            <p style="margin-top: 1rem;"><span class="highlight">Body Paragraph 2:</span> <span class="highlight">However</span>, critics argue that uniforms suppress creativity. <span class="highlight">Furthermore</span>, they claim that self-expression through clothing is important for personal development.</p>
+                            
+                            <p style="margin-top: 1rem;"><span class="highlight">Conclusion:</span> <span class="highlight">In conclusion</span>, while uniforms have both advantages and disadvantages, they remain a practical solution for many schools. <span class="highlight">Ultimately</span>, the decision should consider the specific needs of students.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Academic Writing Tips:</strong></p>
+                    <ul style="margin-left: 2rem;">
+                        <li>Never use contractions (don't → do not, can't → cannot)</li>
+                        <li>Avoid personal pronouns (I think → It is believed that)</li>
+                        <li>Use passive voice where appropriate</li>
+                        <li>Be precise and avoid vagueness</li>
+                        <li>Always cite sources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Academic Vocabulary</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">consequently</span><span class="vocab-translation">следовательно</span></div>
+                    <div class="vocab-card"><span class="vocab-word">nevertheless</span><span class="vocab-translation">тем не менее</span></div>
+                    <div class="vocab-card"><span class="vocab-word">furthermore</span><span class="vocab-translation">более того</span></div>
+                    <div class="vocab-card"><span class="vocab-word">significant</span><span class="vocab-translation">значительный</span></div>
+                    <div class="vocab-card"><span class="vocab-word">demonstrate</span><span class="vocab-translation">демонстрировать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">issue</span><span class="vocab-translation">проблема, вопрос</span></div>
+                    <div class="vocab-card"><span class="vocab-word">aspect</span><span class="vocab-translation">аспект</span></div>
+                    <div class="vocab-card"><span class="vocab-word">beneficial</span><span class="vocab-translation">полезный</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Formal/Informal -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Formal or Informal?</h4>
+                    <p>"Kids need a lot of things." → Formal version?</p>
+                    <input type="text" class="exercise-input" id="ex1-input" placeholder="Напишите формальный вариант...">
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Linking words -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Choose the correct linking word</h4>
+                    <p>He was tired; ______, he continued working.</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex2" value="furthermore"> furthermore</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="nevertheless"> nevertheless</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="therefore"> therefore</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Thesis statement -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: What is a thesis statement?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="hook"> A hook to grab attention</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="main"> The main argument of the essay</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="example"> An example</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: No contractions -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Remove contractions</h4>
+                    <p>They don't understand the problem. → They ______ understand the problem.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Essay structure -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Order the parts of an essay</h4>
+                    <p>1. Conclusion, 2. Body paragraphs, 3. Introduction</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите правильный порядок (например: 3,2,1)...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const correctAnswers = [
+                'children require numerous things',
+                'children need numerous things',
+                'children require many things'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex1-result', isCorrect, '✅ Правильно! Formal: Children require numerous things.', '❌ Неправильно. Формально: Children require numerous things.');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'nevertheless';
+            showResult('ex2-result', isCorrect, '✅ Правильно! Nevertheless (однако, тем не менее)', '❌ Неправильно. Здесь нужен контраст: nevertheless');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'main';
+            showResult('ex3-result', isCorrect, '✅ Правильно! Thesis statement - это главный аргумент эссе', '❌ Неправильно. Thesis statement - это основной тезис эссе');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'do not';
+            showResult('ex4-result', isCorrect, '✅ Правильно! They do not understand the problem.', '❌ Неправильно. Без сокращения: do not');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim();
+            const isCorrect = answer === '3,2,1' || answer === '3, 2, 1';
+            showResult('ex5-result', isCorrect, '✅ Правильно! Introduction → Body paragraphs → Conclusion', '❌ Неправильно. Правильно: Introduction (3), Body (2), Conclusion (1)');
+        }
+    </script>
+</body>
+</html>

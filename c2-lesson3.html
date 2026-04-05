@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Урок 3: Professional Communication - Деловая коммуникация - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .business-scenario {
+            background: linear-gradient(135deg, #f0f4c3 0%, #e6ee9c 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid #cddc39;
+        }
+        
+        .email-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .informal-email {
+            background: #ffebee;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 2px solid #ef9a9a;
+        }
+        
+        .formal-email {
+            background: #e8f5e9;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 2px solid #a5d6a7;
+        }
+        
+        .email-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed;
+        }
+        
+        .email-line {
+            padding: 0.3rem 0;
+            font-family: monospace;
+        }
+        
+        .email-label {
+            font-weight: 600;
+            color: var(--navy);
+            width: 60px;
+            display: inline-block;
+        }
+        
+        .negotiation-phrases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .phrase-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--orange);
+        }
+        
+        .phrase-title {
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+        
+        .phrase-example {
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+        
+        .meeting-structure {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .agenda-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .agenda-time {
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .presentation-tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .tip-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tip-title {
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+        
+        .diplomatic-language {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .diplomatic-pair {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+        }
+        
+        .direct {
+            color: #c62828;
+            font-weight: 500;
+        }
+        
+        .diplomatic {
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        
+        .arrow-icon {
+            color: var(--orange);
+            font-size: 1.2rem;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .email-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .presentation-tips {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c2-lesson2.html" class="nav-arrow">←</a>
+                    <a href="c2-lesson4.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C2 • Урок 3</span>
+                <h1>Professional Communication (Деловая коммуникация)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Деловая переписка (Business Correspondence)</h3>
+                    
+                    <div class="email-comparison">
+                        <div class="informal-email">
+                            <div class="email-header">
+                                <span style="font-size: 1.5rem;">📧</span>
+                                <h4 style="color: #c62828;">Informal Email</h4>
+                            </div>
+                            <div class="email-line"><span class="email-label">To:</span> john@company.com</div>
+                            <div class="email-line"><span class="email-label">Subj:</span> Quick question</div>
+                            <div style="margin-top: 1rem;">
+                                <p>Hey John,</p>
+                                <p>Got your email. Can we meet tomorrow? Let me know what time works for you.</p>
+                                <p>Thanks!</p>
+                                <p>Mike</p>
+                            </div>
+                        </div>
+                        
+                        <div class="formal-email">
+                            <div class="email-header">
+                                <span style="font-size: 1.5rem;">📨</span>
+                                <h4 style="color: #2e7d32;">Formal Email</h4>
+                            </div>
+                            <div class="email-line"><span class="email-label">To:</span> john.doe@company.com</div>
+                            <div class="email-line"><span class="email-label">Subj:</span> Meeting Request: Project Discussion</div>
+                            <div style="margin-top: 1rem;">
+                                <p>Dear Mr. Smith,</p>
+                                <p>I hope this email finds you well. I have received your previous correspondence and would like to schedule a meeting to discuss the project in detail.</p>
+                                <p>Please let me know your availability at your earliest convenience.</p>
+                                <p>Thank you for your time and consideration.</p>
+                                <p>Best regards,</p>
+                                <p>Michael Brown</p>
+                                <p>Project Manager</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Проведение встреч (Chairing Meetings)</h3>
+                    
+                    <div class="meeting-structure">
+                        <h4 style="color: #0277bd; margin-bottom: 1.5rem;">📋 Structure of a Business Meeting</h4>
+                        
+                        <div class="agenda-item">
+                            <span class="agenda-time">10:00</span>
+                            <div><strong>Opening</strong> - "Good morning everyone. Let's begin."</div>
+                        </div>
+                        <div class="agenda-item">
+                            <span class="agenda-time">10:05</span>
+                            <div><strong>Review agenda</strong> - "Here's what we need to cover today."</div>
+                        </div>
+                        <div class="agenda-item">
+                            <span class="agenda-time">10:10</span>
+                            <div><strong>Discussion</strong> - "Let's move on to item one."</div>
+                        </div>
+                        <div class="agenda-item">
+                            <span class="agenda-time">10:45</span>
+                            <div><strong>Action items</strong> - "To summarize our decisions..."</div>
+                        </div>
+                        <div class="agenda-item">
+                            <span class="agenda-time">11:00</span>
+                            <div><strong>Closing</strong> - "Thank you all for your input."</div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box">
+                        <p><span class="highlight">Opening phrases:</span> "If we're all here, let's get started." / "I'd like to welcome everyone."</p>
+                        <p><span class="highlight">Managing discussion:</span> "Could you elaborate on that point?" / "Let's hear from someone who hasn't spoken yet."</p>
+                        <p><span class="highlight">Closing:</span> "Before we wrap up, are there any final comments?"</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Навыки презентации (Presentation Skills)</h3>
+                    
+                    <div class="presentation-tips">
+                        <div class="tip-card">
+                            <div class="tip-icon">🎯</div>
+                            <div class="tip-title">Opening</div>
+                            <div>Start with a hook - question, statistic, or story</div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">📊</div>
+                            <div class="tip-title">Structure</div>
+                            <div>Tell them what you'll say, say it, tell them what you said</div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">👁️</div>
+                            <div class="tip-title">Engagement</div>
+                            <div>Eye contact, gestures, vocal variety</div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">❓</div>
+                            <div class="tip-title">Q&A</div>
+                            <div>Anticipate questions, stay calm, be concise</div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">📝</div>
+                            <div class="tip-title">Visuals</div>
+                            <div>Less text, more images, clear data</div>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">🎬</div>
+                            <div class="tip-title">Closing</div>
+                            <div>Strong conclusion, call to action</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Дипломатический язык (Diplomatic Language)</h3>
+                    
+                    <div class="diplomatic-language">
+                        <h4 style="color: #ef6c00; margin-bottom: 1.5rem;">🤝 Смягчение высказываний</h4>
+                        
+                        <div class="diplomatic-pair">
+                            <span class="direct">"You're wrong."</span>
+                            <span class="arrow-icon">→</span>
+                            <span class="diplomatic">"I see it somewhat differently."</span>
+                        </div>
+                        <div class="diplomatic-pair">
+                            <span class="direct">"I don't like this idea."</span>
+                            <span class="arrow-icon">→</span>
+                            <span class="diplomatic">"I have some concerns about this approach."</span>
+                        </div>
+                        <div class="diplomatic-pair">
+                            <span class="direct">"This is a bad decision."</span>
+                            <span class="arrow-icon">→</span>
+                            <span class="diplomatic">"Have we considered the potential drawbacks?"</span>
+                        </div>
+                        <div class="diplomatic-pair">
+                            <span class="direct">"Send it again."</span>
+                            <span class="arrow-icon">→</span>
+                            <span class="diplomatic">"Would you mind resending that when you have a moment?"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Переговоры (Negotiation)</h3>
+                    
+                    <div class="negotiation-phrases">
+                        <div class="phrase-card">
+                            <div class="phrase-title">Making proposals</div>
+                            <div class="phrase-example">"What if we were to..."</div>
+                            <div class="phrase-example">"I'd like to suggest that..."</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-title">Finding common ground</div>
+                            <div class="phrase-example">"I think we both agree that..."</div>
+                            <div class="phrase-example">"We seem to be on the same page about..."</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-title">Compromising</div>
+                            <div class="phrase-example">"Perhaps we could meet halfway."</div>
+                            <div class="phrase-example">"If you can do X, we can offer Y."</div>
+                        </div>
+                        <div class="phrase-card">
+                            <div class="phrase-title">Closing the deal</div>
+                            <div class="phrase-example">"I think we have a deal."</div>
+                            <div class="phrase-example">"Let's put this in writing."</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> В профессиональной коммуникации важны не только слова, но и тон, язык тела, и культурный контекст. Будьте внимательны к невербальным сигналам.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Business Vocabulary</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">agenda</span><span class="vocab-translation">повестка дня</span></div>
+                    <div class="vocab-card"><span class="vocab-word">minutes</span><span class="vocab-translation">протокол собрания</span></div>
+                    <div class="vocab-card"><span class="vocab-word">stakeholder</span><span class="vocab-translation">заинтересованная сторона</span></div>
+                    <div class="vocab-card"><span class="vocab-word">deadline</span><span class="vocab-translation">крайний срок</span></div>
+                    <div class="vocab-card"><span class="vocab-word">milestone</span><span class="vocab-translation">веха, этап</span></div>
+                    <div class="vocab-card"><span class="vocab-word">feedback</span><span class="vocab-translation">обратная связь</span></div>
+                    <div class="vocab-card"><span class="vocab-word">follow-up</span><span class="vocab-translation">последующие действия</span></div>
+                    <div class="vocab-card"><span class="vocab-word">brainstorming</span><span class="vocab-translation">мозговой штурм</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Formal opening -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Выберите формальное приветствие</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="hey"> Hey John,</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="dear"> Dear Mr. Smith,</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="hi"> Hi there,</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Diplomatic language -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Смягчите фразу</h4>
+                    <p>"You didn't send the report." → "I noticed that the report ______."</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите смягченную фразу...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Meeting phrases -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Какая фраза используется для начала собрания?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="wrap"> Let's wrap up</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="begin"> Let's begin</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="move"> Let's move on</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Negotiation -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Как предложить компромисс?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex4" value="wrong"> You're wrong</label>
+                        <label class="radio-option"><input type="radio" name="ex4" value="meet"> Perhaps we could meet halfway</label>
+                        <label class="radio-option"><input type="radio" name="ex4" value="send"> Send it again</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Presentation opening -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Что такое "hook" в презентации?</h4>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите объяснение...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'dear';
+            showResult('ex1-result', isCorrect, '✅ Правильно! "Dear Mr. Smith" - формальное обращение', '❌ Неправильно. В формальной переписке используют "Dear Mr./Ms."');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const correctAnswers = [
+                'hasn\'t been sent yet',
+                'was not sent',
+                'has not been sent',
+                'hasn\'t arrived yet'
+            ];
+            const isCorrect = correctAnswers.some(phrase => answer.includes(phrase));
+            showResult('ex2-result', isCorrect, '✅ Правильно! Дипломатичный вариант: "I noticed that the report hasn\'t been sent yet."', '❌ Неправильно. Попробуйте смягчить обвинение, например: "I noticed that the report hasn\'t been sent yet."');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'begin';
+            showResult('ex3-result', isCorrect, '✅ Правильно! "Let\'s begin" - начало собрания', '❌ Неправильно. Для начала используют "Let\'s begin" или "Let\'s get started"');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const selected = document.querySelector('input[name="ex4"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'meet';
+            showResult('ex4-result', isCorrect, '✅ Правильно! "Perhaps we could meet halfway" - предложение компромисса', '❌ Неправильно. Для компромисса: "Perhaps we could meet halfway"');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase();
+            const isCorrect = answer.includes('внимание') || answer.includes('attention') || 
+                             answer.includes('крючок') || answer.includes('interest') ||
+                             answer.includes('заинтересовать');
+            showResult('ex5-result', isCorrect, '✅ Правильно! Hook - это элемент, который привлекает внимание аудитории в начале презентации', '❌ Неправильно. Hook - это "крючок", элемент для привлечения внимания');
+        }
+    </script>
+</body>
+</html>

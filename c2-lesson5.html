@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Урок 5: Global Citizen - Глобальный гражданин - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+            --world-1: #ff9a9e;
+            --world-2: #fad0c4;
+            --world-3: #a1c4fd;
+            --world-4: #c2e9fb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-globe {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 40px;
+            padding: 4rem 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-globe::before {
+            content: '🌍';
+            font-size: 15rem;
+            position: absolute;
+            right: -30px;
+            bottom: -50px;
+            opacity: 0.1;
+            transform: rotate(10deg);
+        }
+        
+        .hero-globe::after {
+            content: '🌎';
+            font-size: 12rem;
+            position: absolute;
+            left: -30px;
+            top: -50px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        .hero-globe h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .hero-globe p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .world-map {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .continent-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-bottom: 6px solid;
+        }
+        
+        .continent-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .continent-card.europe { border-bottom-color: #4299e1; }
+        .continent-card.asia { border-bottom-color: #f6ad55; }
+        .continent-card.americas { border-bottom-color: #f56565; }
+        .continent-card.africa { border-bottom-color: #48bb78; }
+        
+        .continent-emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .continent-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .continent-fact {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+            font-style: italic;
+        }
+        
+        .passport-showcase {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 5px solid white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .passport-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .passport-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 2px solid var(--navy);
+        }
+        
+        .passport-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .passport-title {
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .passport-desc {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .skill-tree {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .skill-branches {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-branch {
+            background: var(--light-cream);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        
+        .branch-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+        }
+        
+        .skill-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--orange);
+            font-weight: 700;
+        }
+        
+        .culture-quiz {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            color: white;
+        }
+        
+        .quiz-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+        
+        .quiz-card:hover {
+            transform: scale(1.02);
+            border-color: var(--orange);
+        }
+        
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .quiz-option {
+            padding: 0.5rem;
+            background: var(--light-cream);
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .stories-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .story-image {
+            height: 150px;
+            background: linear-gradient(135deg, var(--world-1), var(--world-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .story-content {
+            padding: 1.5rem;
+        }
+        
+        .story-name {
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.3rem;
+        }
+        
+        .story-country {
+            color: var(--orange);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .story-quote {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--dark-navy);
+        }
+        
+        .global-challenges {
+            background: var(--navy);
+            color: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+        
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .challenge-item {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .challenge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .challenge-title {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .action-plan {
+            background: linear-gradient(135deg, #ffd166 0%, #f8c630 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            color: var(--navy);
+        }
+        
+        .plan-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .plan-step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .final-ceremony {
+            text-align: center;
+            padding: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 40px;
+            color: white;
+            margin: 3rem 0;
+        }
+        
+        .final-ceremony h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .final-ceremony p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .global-badge {
+            width: 150px;
+            height: 150px;
+            background: gold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            font-size: 4rem;
+            border: 8px solid white;
+            box-shadow: 0 0 0 5px var(--orange);
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .world-map,
+            .passport-grid,
+            .skill-branches,
+            .quiz-cards,
+            .stories-showcase,
+            .challenge-grid,
+            .plan-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-globe h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c2-lesson4.html" class="nav-arrow">←</a>
+                    <a href="index.html" class="nav-arrow">🏁</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C2 • Финальный урок</span>
+                <h1>Global Citizen: Your World Awaits</h1>
+            </div>
+
+            <div class="hero-globe">
+                <h2>🌍 ENGLISH IS YOUR PASSPORT</h2>
+                <p>Вы не просто выучили язык. Вы получили ключ к миру. Теперь вы — гражданин мира, способный понимать, влиять и менять глобальное сообщество.</p>
+            </div>
+
+            <div class="world-map">
+                <div class="continent-card europe">
+                    <div class="continent-emoji">🇪🇺</div>
+                    <div class="continent-name">Europe</div>
+                    <div class="continent-fact">24 countries, 1 language</div>
+                </div>
+                <div class="continent-card asia">
+                    <div class="continent-emoji">🌏</div>
+                    <div class="continent-name">Asia</div>
+                    <div class="continent-fact">1.5B English speakers</div>
+                </div>
+                <div class="continent-card americas">
+                    <div class="continent-emoji">🌎</div>
+                    <div class="continent-name">Americas</div>
+                    <div class="continent-fact">USA, Canada, Caribbean</div>
+                </div>
+                <div class="continent-card africa">
+                    <div class="continent-emoji">🌍</div>
+                    <div class="continent-name">Africa</div>
+                    <div class="continent-fact">27 countries use English</div>
+                </div>
+            </div>
+
+            <div class="theory-section">
+                <h2>🎫 Your Global Passport</h2>
+                <p>С английским на уровне C2 вы можете:</p>
+                
+                <div class="passport-showcase">
+                    <div class="passport-grid">
+                        <div class="passport-item">
+                            <div class="passport-icon">🎓</div>
+                            <div class="passport-title">Учиться где угодно</div>
+                            <div class="passport-desc">Топ-100 университетов мира преподают на английском</div>
+                        </div>
+                        <div class="passport-item">
+                            <div class="passport-icon">💼</div>
+                            <div class="passport-title">Работать в любой точке</div>
+                            <div class="passport-desc">Google, Microsoft, UN — English only</div>
+                        </div>
+                        <div class="passport-item">
+                            <div class="passport-icon">✈️</div>
+                            <div class="passport-title">Путешествовать без границ</div>
+                            <div class="passport-desc">Общайтесь с locals в 118 странах</div>
+                        </div>
+                        <div class="passport-item">
+                            <div class="passport-icon">📚</div>
+                            <div class="passport-title">Читать в оригинале</div>
+                            <div class="passport-desc">Шекспир, Диккенс, Оруэлл без перевода</div>
+                        </div>
+                        <div class="passport-item">
+                            <div class="passport-icon">🎬</div>
+                            <div class="passport-title">Понимать культуру</div>
+                            <div class="passport-desc">Фильмы, музыка, мемы без субтитров</div>
+                        </div>
+                        <div class="passport-item">
+                            <div class="passport-icon">🤝</div>
+                            <div class="passport-title">Влиять на мир</div>
+                            <div class="passport-desc">Голос в глобальных дискуссиях</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skill-tree">
+                <h2 style="text-align: center; margin-bottom: 2rem;">🌳 Skills of a Global Citizen</h2>
+                
+                <div class="skill-branches">
+                    <div class="skill-branch">
+                        <div class="branch-title">🌐 Cultural Intelligence</div>
+                        <ul class="skill-list">
+                            <li>Понимание культурных различий</li>
+                            <li>Адаптация к разным стилям общения</li>
+                            <li>Уважение к традициям</li>
+                            <li>Избегание культурных табу</li>
+                            <li>Эмпатия и открытость</li>
+                        </ul>
+                    </div>
+                    <div class="skill-branch">
+                        <div class="branch-title">🗣️ Communication Mastery</div>
+                        <ul class="skill-list">
+                            <li>Активное слушание</li>
+                            <li>Невербальная коммуникация</li>
+                            <li>Убеждение и аргументация</li>
+                            <li>Разрешение конфликтов</li>
+                            <li>Публичные выступления</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="culture-quiz">
+                <h2 style="text-align: center;">🤔 Cultural Intelligence Quiz</h2>
+                <p style="text-align: center; margin-bottom: 2rem;">Проверьте, насколько вы готовы к глобальному общению</p>
+                
+                <div class="quiz-cards">
+                    <div class="quiz-card">
+                        <div class="quiz-question">В Японии визитку нужно:</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option">А) Положить в карман не глядя</div>
+                            <div class="quiz-option">Б) Изучить и положить в бумажник</div>
+                            <div class="quiz-option">В) Сразу убрать в сумку</div>
+                        </div>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-question">В Италии заказывать капучино после обеда:</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option">А) Нормально</div>
+                            <div class="quiz-option">Б) Странно, это утренний напиток</div>
+                            <div class="quiz-option">В) Пьют всегда</div>
+                        </div>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-question">В Китае оставлять чаевые:</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option">А) Обязательно</div>
+                            <div class="quiz-option">Б) Может обидеть</div>
+                            <div class="quiz-option">В) Приветствуется</div>
+                        </div>
+                    </div>
+                    <div class="quiz-card">
+                        <div class="quiz-question">В Бразилии опоздание на встречу:</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option">А) Неуважение</div>
+                            <div class="quiz-option">Б) Нормально, 15 минут</div>
+                            <div class="quiz-option">В) Лучше прийти раньше</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="theory-section">
+                <h2>🌟 Real Stories: Global Citizens</h2>
+                
+                <div class="stories-showcase">
+                    <div class="story-card">
+                        <div class="story-image">🇲🇽</div>
+                        <div class="story-content">
+                            <div class="story-name">Carlos from Mexico</div>
+                            <div class="story-country">Software Engineer in Berlin</div>
+                            <div class="story-quote">"English didn't just give me a job — it gave me a new life. I work with people from 20 countries every day."</div>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-image">🇰🇷</div>
+                        <div class="story-content">
+                            <div class="story-name">Mina from Seoul</div>
+                            <div class="story-country">UN Translator</div>
+                            <div class="story-quote">"I help world leaders communicate. English is the bridge between cultures."</div>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-image">🇷🇺</div>
+                        <div class="story-content">
+                            <div class="story-name">Dmitry from Moscow</div>
+                            <div class="story-country">Startup Founder</div>
+                            <div class="story-quote">"My app is used in 50 countries. English made it possible."</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="global-challenges">
+                <h2 style="text-align: center;">🌱 Global Challenges You Can Address</h2>
+                
+                <div class="challenge-grid">
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🌡️</div>
+                        <div class="challenge-title">Climate Change</div>
+                        <div>Международные конференции, глобальные инициативы</div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🤝</div>
+                        <div class="challenge-title">Social Justice</div>
+                        <div>Права человека, равенство, инклюзивность</div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">💡</div>
+                        <div class="challenge-title">Innovation</div>
+                        <div>Технологии, доступные всему миру</div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">📚</div>
+                        <div class="challenge-title">Education</div>
+                        <div>Обучение тех, у кого нет доступа</div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🏥</div>
+                        <div class="challenge-title">Global Health</div>
+                        <div>Медицина для развивающихся стран</div>
+                    </div>
+                    <div class="challenge-item">
+                        <div class="challenge-icon">🕊️</div>
+                        <div class="challenge-title">Peace</div>
+                        <div>Дипломатия, разрешение конфликтов</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-plan">
+                <h2 style="text-align: center;">🗺️ Your Global Action Plan</h2>
+                
+                <div class="plan-steps">
+                    <div class="plan-step">
+                        <div class="step-number">1</div>
+                        <h4>Connect</h4>
+                        <p>Найдите 5 друзей по переписке из разных стран</p>
+                    </div>
+                    <div class="plan-step">
+                        <div class="step-number">2</div>
+                        <h4>Contribute</h4>
+                        <p>Участвуйте в глобальных волонтерских проектах</p>
+                    </div>
+                    <div class="plan-step">
+                        <div class="step-number">3</div>
+                        <h4>Create</h4>
+                        <p>Делитесь своим опытом на английском (блог, видео)</p>
+                    </div>
+                    <div class="plan-step">
+                        <div class="step-number">4</div>
+                        <h4>Change</h4>
+                        <p>Выберите глобальную проблему и начните с малого</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Global Citizen Vocabulary</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">global citizen</span><span class="vocab-translation">гражданин мира</span></div>
+                    <div class="vocab-card"><span class="vocab-word">cultural awareness</span><span class="vocab-translation">культурная осведомленность</span></div>
+                    <div class="vocab-card"><span class="vocab-word">diversity</span><span class="vocab-translation">разнообразие</span></div>
+                    <div class="vocab-card"><span class="vocab-word">inclusion</span><span class="vocab-translation">инклюзивность</span></div>
+                    <div class="vocab-card"><span class="vocab-word">sustainability</span><span class="vocab-translation">устойчивое развитие</span></div>
+                    <div class="vocab-card"><span class="vocab-word">advocacy</span><span class="vocab-translation">защита прав</span></div>
+                    <div class="vocab-card"><span class="vocab-word">humanitarian</span><span class="vocab-translation">гуманитарный</span></div>
+                    <div class="vocab-card"><span class="vocab-word">interconnected</span><span class="vocab-translation">взаимосвязанный</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Your Global Journey Begins</h2>
+
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Your Global Vision</h4>
+                    <p>Where do you see yourself in 5 years? Write 3 sentences about your global future.</p>
+                    <textarea class="exercise-input" id="ex1-input" rows="3" placeholder="I see myself living in... working as... contributing to..."></textarea>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Cultural Comparison</h4>
+                    <p>Compare a tradition from your culture with one from another country.</p>
+                    <textarea class="exercise-input" id="ex2-input" rows="3" placeholder="In Russia, we... while in Japan, they..."></textarea>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Global Problem</h4>
+                    <p>Choose one global problem you care about. Why does it matter to you?</p>
+                    <textarea class="exercise-input" id="ex3-input" rows="3" placeholder="I care about... because..."></textarea>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Your Contribution</h4>
+                    <p>How can YOU make a difference? One small action you can start today.</p>
+                    <textarea class="exercise-input" id="ex4-input" rows="3" placeholder="Today I will... to make the world a little better."></textarea>
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Message to the World</h4>
+                    <p>Write a short message to the world (50-100 words). What do you want to say?</p>
+                    <textarea class="exercise-input" id="ex5-input" rows="4" placeholder="Dear world..."></textarea>
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+
+            <div class="final-ceremony">
+                <div class="global-badge">🌍</div>
+                <h3>YOU ARE NOW A GLOBAL CITIZEN</h3>
+                <p>From A1 to C2, you've traveled far. But this is not the end — it's the beginning of your global journey. The world is waiting for your voice, your ideas, your contribution.</p>
+                <p style="margin-top: 2rem; font-size: 2rem;">🌎 🌏 🌍</p>
+            </div>
+
+            <div style="text-align: center; margin: 4rem 0;">
+                <p style="font-size: 1.5rem;">✨ Go. Explore. Connect. Change the world. ✨</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+            <p style="margin-top: 1rem;">From A1 to C2 — You made it. Now make your mark on the world.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim();
+            const hasContent = answer.length > 30;
+            showResult('ex1-result', hasContent, 
+                '✅ Amazing vision! Keep this in mind as your north star.', 
+                '❌ Write a bit more about your global dreams.');
+        }
+
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim();
+            const hasComparison = answer.includes('while') || answer.includes('but') || answer.includes('however');
+            const hasContent = answer.length > 30;
+            showResult('ex2-result', hasContent && hasComparison, 
+                '✅ Beautiful comparison! Cultural intelligence is key.', 
+                '❌ Try to compare two cultures using "while" or "but".');
+        }
+
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim();
+            const hasReason = answer.includes('because') || answer.includes('since') || answer.includes('as');
+            const hasContent = answer.length > 30;
+            showResult('ex3-result', hasContent && hasReason, 
+                '✅ Passion drives change. Your voice matters.', 
+                '❌ Explain WHY this problem matters to you using "because".');
+        }
+
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim();
+            const hasAction = answer.includes('will') || answer.includes('can') || answer.includes('going to');
+            const hasContent = answer.length > 20;
+            showResult('ex4-result', hasContent && hasAction, 
+                '✅ Every big change starts with one small action. Proud of you!', 
+                '❌ Describe ONE specific action you can take today.');
+        }
+
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim();
+            const wordCount = answer.split(/\s+/).length;
+            const hasContent = wordCount >= 30 && wordCount <= 150;
+            showResult('ex5-result', hasContent, 
+                '🌟 Beautiful message. The world is listening.', 
+                '❌ Write 50-100 words from your heart.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Урок 4: Discourse Markers - Дискурсивные маркеры - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .markers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .marker-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 6px solid;
+            transition: transform 0.3s;
+        }
+        
+        .marker-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .marker-card.adding {
+            border-left-color: #4CAF50;
+        }
+        
+        .marker-card.contrast {
+            border-left-color: #f44336;
+        }
+        
+        .marker-card.cause {
+            border-left-color: #FF9800;
+        }
+        
+        .marker-card.sequence {
+            border-left-color: #2196F3;
+        }
+        
+        .marker-card.concession {
+            border-left-color: #9C27B0;
+        }
+        
+        .marker-card.emphasizing {
+            border-left-color: #FFC107;
+        }
+        
+        .marker-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .marker-list {
+            list-style: none;
+        }
+        
+        .marker-list li {
+            padding: 0.8rem;
+            background: var(--light-cream);
+            border-radius: 10px;
+            margin: 0.5rem 0;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .marker-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .marker-example {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+        
+        .discourse-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .flow-item {
+            background: var(--orange);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--navy);
+        }
+        
+        .text-example {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px dashed var(--navy);
+        }
+        
+        .formal-vs-informal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .informal-markers {
+            background: #ffebee;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .formal-markers {
+            background: #e8f5e9;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .marker-pair {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 10px;
+            margin: 0.5rem 0;
+        }
+        
+        .vs-icon {
+            color: var(--orange);
+            font-weight: 700;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .formal-vs-informal {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c1-lesson3.html" class="nav-arrow">←</a>
+                    <a href="c1-lesson5.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C1 • Урок 4</span>
+                <h1>Discourse Markers (Дискурсивные маркеры)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое дискурсивные маркеры?</h3>
+                    <p>Дискурсивные маркеры - это слова и фразы, которые помогают организовать речь, показывают связь между идеями и управляют потоком информации. Они делают текст более связным и естественным.</p>
+                    
+                    <div class="discourse-flow">
+                        <span class="flow-item">First</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-item">Then</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-item">After that</span>
+                        <span class="flow-arrow">→</span>
+                        <span class="flow-item">Finally</span>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Маркеры по функциям</h3>
+                    
+                    <div class="markers-grid">
+                        <div class="marker-card adding">
+                            <div class="marker-title">➕ Adding (Добавление)</div>
+                            <ul class="marker-list">
+                                <li>
+                                    <span class="marker-word">furthermore</span>
+                                    <span class="marker-example">Furthermore, the study shows...</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">moreover</span>
+                                    <span class="marker-example">Moreover, we must consider...</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">in addition</span>
+                                    <span class="marker-example">In addition to this...</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">besides</span>
+                                    <span class="marker-example">Besides, it's too expensive.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="marker-card contrast">
+                            <div class="marker-title">⚖️ Contrast (Противопоставление)</div>
+                            <ul class="marker-list">
+                                <li>
+                                    <span class="marker-word">however</span>
+                                    <span class="marker-example">However, not everyone agrees.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">nevertheless</span>
+                                    <span class="marker-example">Nevertheless, we proceeded.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">on the other hand</span>
+                                    <span class="marker-example">On the other hand, it's risky.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">conversely</span>
+                                    <span class="marker-example">Conversely, the opposite is true.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="marker-card cause">
+                            <div class="marker-title">🎯 Cause/Effect (Причина/Следствие)</div>
+                            <ul class="marker-list">
+                                <li>
+                                    <span class="marker-word">therefore</span>
+                                    <span class="marker-example">Therefore, we must act.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">consequently</span>
+                                    <span class="marker-example">Consequently, sales dropped.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">as a result</span>
+                                    <span class="marker-example">As a result, profits increased.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">thus</span>
+                                    <span class="marker-example">Thus, we can conclude...</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="marker-card sequence">
+                            <div class="marker-title">🔢 Sequence (Последовательность)</div>
+                            <ul class="marker-list">
+                                <li>
+                                    <span class="marker-word">firstly / secondly</span>
+                                    <span class="marker-example">Firstly, let's consider...</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">subsequently</span>
+                                    <span class="marker-example">Subsequently, we moved on.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">meanwhile</span>
+                                    <span class="marker-example">Meanwhile, the situation changed.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">eventually</span>
+                                    <span class="marker-example">Eventually, we succeeded.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="marker-card concession">
+                            <div class="marker-title">🤝 Concession (Уступка)</div>
+                            <ul class="marker-list">
+                                <li>
+                                    <span class="marker-word">although</span>
+                                    <span class="marker-example">Although it was hard, we did it.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">despite</span>
+                                    <span class="marker-example">Despite the rain, we went out.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">even though</span>
+                                    <span class="marker-example">Even though it's late, I'll go.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">admittedly</span>
+                                    <span class="marker-example">Admittedly, I was wrong.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="marker-card emphasizing">
+                            <div class="marker-title">💪 Emphasizing (Усиление)</div>
+                            <ul class="marker-list">
+                                <li>
+                                    <span class="marker-word">indeed</span>
+                                    <span class="marker-example">Indeed, it was a masterpiece.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">in fact</span>
+                                    <span class="marker-example">In fact, he was lying.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">obviously</span>
+                                    <span class="marker-example">Obviously, this is important.</span>
+                                </li>
+                                <li>
+                                    <span class="marker-word">clearly</span>
+                                    <span class="marker-example">Clearly, we need to change.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Формальные vs Неформальные маркеры</h3>
+                    
+                    <div class="formal-vs-informal">
+                        <div class="informal-markers">
+                            <h4 style="color: #c62828; margin-bottom: 1rem;">🗣️ Informal</h4>
+                            <div class="marker-pair">
+                                <span>and</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">furthermore</span>
+                            </div>
+                            <div class="marker-pair">
+                                <span>but</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">however</span>
+                            </div>
+                            <div class="marker-pair">
+                                <span>so</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">therefore</span>
+                            </div>
+                            <div class="marker-pair">
+                                <span>also</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">moreover</span>
+                            </div>
+                            <div class="marker-pair">
+                                <span>anyway</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">nevertheless</span>
+                            </div>
+                        </div>
+                        
+                        <div class="formal-markers">
+                            <h4 style="color: #2e7d32; margin-bottom: 1rem;">📝 Formal</h4>
+                            <div class="marker-pair">
+                                <span>first</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">firstly / to begin with</span>
+                            </div>
+                            <div class="marker-pair">
+                                <span>last</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">finally / lastly</span>
+                            </div>
+                            <div class="marker-pair">
+                                <span>like</span>
+                                <span class="vs-icon">vs</span>
+                                <span style="color: #2e7d32;">for instance / for example</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Пример текста с маркерами</h3>
+                    
+                    <div class="text-example">
+                        <p><span class="highlight">Firstly</span>, it is important to understand the problem. <span class="highlight">However</span>, many people overlook the details. <span class="highlight">For instance</span>, they don't consider the long-term effects. <span class="highlight">Furthermore</span>, the data clearly shows a trend. <span class="highlight">Therefore</span>, we must take action. <span class="highlight">Nevertheless</span>, some remain skeptical. <span class="highlight">In conclusion</span>, the evidence is overwhelming.</p>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> Не перегружайте текст маркерами. Используйте их умеренно и к месту.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Discourse Markers</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">furthermore</span><span class="vocab-translation">более того</span></div>
+                    <div class="vocab-card"><span class="vocab-word">nevertheless</span><span class="vocab-translation">тем не менее</span></div>
+                    <div class="vocab-card"><span class="vocab-word">consequently</span><span class="vocab-translation">следовательно</span></div>
+                    <div class="vocab-card"><span class="vocab-word">subsequently</span><span class="vocab-translation">впоследствии</span></div>
+                    <div class="vocab-card"><span class="vocab-word">admittedly</span><span class="vocab-translation">надо признать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">conversely</span><span class="vocab-translation">наоборот</span></div>
+                    <div class="vocab-card"><span class="vocab-word">likewise</span><span class="vocab-translation">подобным образом</span></div>
+                    <div class="vocab-card"><span class="vocab-word">nonetheless</span><span class="vocab-translation">несмотря на это</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Choose correct marker -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Выберите правильный маркер</h4>
+                    <p>It was raining heavily. ______, we decided to go out.</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="furthermore"> Furthermore</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="nevertheless"> Nevertheless</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="therefore"> Therefore</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Cause and effect -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Cause and effect</h4>
+                    <p>He didn't study. ______, he failed the exam.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите подходящий маркер...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Adding information -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Adding information</h4>
+                    <p>The house is beautiful. ______, it has a garden.</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="however"> However</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="furthermore"> Furthermore</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="consequently"> Consequently</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Formal equivalent -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Formal equivalent</h4>
+                    <p>Замените "but" на формальный маркер:</p>
+                    <p>It's expensive, but we'll buy it. → It's expensive, ______ we'll buy it.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите формальный маркер...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Translate with marker -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите с маркером</h4>
+                    <p>"Следовательно, мы должны принять меры."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'nevertheless';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Nevertheless (тем не менее)', '❌ Неправильно. Здесь нужна уступка: nevertheless');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const correctAnswers = ['therefore', 'consequently', 'as a result', 'thus', 'hence'];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex2-result', isCorrect, '✅ Правильно! Therefore/Consequently/As a result', '❌ Неправильно. Используйте маркер следствия: therefore/consequently');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'furthermore';
+            showResult('ex3-result', isCorrect, '✅ Правильно! Furthermore (более того)', '❌ Неправильно. Здесь нужно добавление информации: furthermore');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const correctAnswers = ['however', 'nevertheless', 'nonetheless'];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex4-result', isCorrect, '✅ Правильно! however/nevertheless', '❌ Неправильно. Формальные маркеры: however, nevertheless');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'therefore we must take action',
+                'consequently we must take action',
+                'as a result we must take action',
+                'thus we must take action'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! Therefore we must take action.', '❌ Неправильно. Используйте therefore/consequently');
+        }
+    </script>
+</body>
+</html>

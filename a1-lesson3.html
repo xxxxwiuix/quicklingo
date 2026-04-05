@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 Урок 3: Семья - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .family-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+        }
+        
+        .family-level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .family-member {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .family-member .relation {
+            font-size: 0.9rem;
+            color: var(--dark-navy);
+        }
+        
+        .family-member .name {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .possessive-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .possessive-table td {
+            padding: 0.8rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .possessive-table tr:first-child {
+            background: var(--navy);
+            color: white;
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .family-level {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="a1-lesson2.html" class="nav-arrow">←</a>
+                    <a href="a1-lesson4.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">A1 • Урок 3</span>
+                <h1>Семья и родственники</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+    <h3>Члены семьи (Family members)</h3>
+    
+    <div style="display: flex; flex-direction: column; align-items: center; margin: 2rem 0;">
+        <!-- Бабушка и дедушка -->
+        <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+            <div style="background: linear-gradient(135deg, #f8e3e3 0%, #f5d1d1 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #f5b7b1;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👴</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">grandfather</div>
+                <div style="color: var(--dark-navy);">дедушка</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #f8e3e3 0%, #f5d1d1 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #f5b7b1;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👵</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">grandmother</div>
+                <div style="color: var(--dark-navy);">бабушка</div>
+            </div>
+        </div>
+        
+        <!-- Папа и мама -->
+        <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+            <div style="background: linear-gradient(135deg, #d4e6f1 0%, #c7e0f0 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #a9cce3;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👨</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">father</div>
+                <div style="color: var(--dark-navy);">папа</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #d4e6f1 0%, #c7e0f0 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #a9cce3;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👩</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">mother</div>
+                <div style="color: var(--dark-navy);">мама</div>
+            </div>
+        </div>
+        
+        <!-- Брат и сестра -->
+        <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+            <div style="background: linear-gradient(135deg, #e8f0d0 0%, #dde8c0 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #c0d6a0;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👦</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">brother</div>
+                <div style="color: var(--dark-navy);">брат</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #e8f0d0 0%, #dde8c0 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #c0d6a0;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👧</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">sister</div>
+                <div style="color: var(--dark-navy);">сестра</div>
+            </div>
+        </div>
+        
+        <!-- Сын и дочь (дополнительно) -->
+        <div style="display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap;">
+            <div style="background: linear-gradient(135deg, #ffefd5 0%, #ffe4bc 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #fdd49c;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👶</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">son</div>
+                <div style="color: var(--dark-navy);">сын</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #ffefd5 0%, #ffe4bc 100%); padding: 1.5rem; border-radius: 20px; text-align: center; min-width: 150px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 2px solid #fdd49c;">
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👧</div>
+                <div style="font-weight: 700; color: var(--navy); font-size: 1.2rem;">daughter</div>
+                <div style="color: var(--dark-navy);">дочь</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="example-box">
+        <p><span class="highlight">parents</span> - родители (father + mother)</p>
+        <p><span class="highlight">children</span> - дети (son + daughter)</p>
+        <p><span class="highlight">grandparents</span> - бабушка и дедушка</p>
+        <p><span class="highlight">grandchildren</span> - внуки</p>
+    </div>
+</div>
+
+                <div class="theory-block">
+                    <h3>Притяжательные местоимения (Possessive pronouns)</h3>
+                    <table class="possessive-table">
+                        <tr>
+                            <td><strong>I</strong> (я)</td>
+                            <td><strong>my</strong> (мой)</td>
+                            <td>my mother</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You</strong> (ты)</td>
+                            <td><strong>your</strong> (твой)</td>
+                            <td>your father</td>
+                        </tr>
+                        <tr>
+                            <td><strong>He</strong> (он)</td>
+                            <td><strong>his</strong> (его)</td>
+                            <td>his brother</td>
+                        </tr>
+                        <tr>
+                            <td><strong>She</strong> (она)</td>
+                            <td><strong>her</strong> (её)</td>
+                            <td>her sister</td>
+                        </tr>
+                        <tr>
+                            <td><strong>We</strong> (мы)</td>
+                            <td><strong>our</strong> (наш)</td>
+                            <td>our family</td>
+                        </tr>
+                        <tr>
+                            <td><strong>They</strong> (они)</td>
+                            <td><strong>their</strong> (их)</td>
+                            <td>their parents</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="theory-block">
+                    <h3>Простые предложения</h3>
+                    <div class="example-box">
+                        <p><span class="highlight">This is my mother.</span> - Это моя мама.</p>
+                        <p><span class="highlight">Her name is Anna.</span> - Её зовут Анна.</p>
+                        <p><span class="highlight">I have a brother.</span> - У меня есть брат.</p>
+                        <p><span class="highlight">His name is Tom.</span> - Его зовут Том.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">Mother</span><span class="vocab-translation">мама</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Father</span><span class="vocab-translation">папа</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Sister</span><span class="vocab-translation">сестра</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Brother</span><span class="vocab-translation">брат</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Grandmother</span><span class="vocab-translation">бабушка</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Grandfather</span><span class="vocab-translation">дедушка</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Son</span><span class="vocab-translation">сын</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Daughter</span><span class="vocab-translation">дочь</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Family</span><span class="vocab-translation">семья</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Parents</span><span class="vocab-translation">родители</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Кто это? -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Кто это?</h4>
+                    <p>My mother's mother is my...</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="family1" value="sister"> sister
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="family1" value="grandmother"> grandmother
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="family1" value="aunt"> aunt
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Притяжательные местоимения -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Выберите правильное местоимение</h4>
+                    <p>I have a brother. ______ name is Alex.</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="possessive" value="my"> My
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="possessive" value="his"> His
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="possessive" value="her"> Her
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Перевод -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Переведите на английский</h4>
+                    <p>"Это моя сестра"</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Семейные связи -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Кем приходится?</h4>
+                    <p>My father's brother is my...</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="family2" value="uncle"> uncle
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="family2" value="cousin"> cousin
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="family2" value="grandfather"> grandfather
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Вставьте слово -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Вставьте пропущенное слово</h4>
+                    <p>My mother and father are my ______.</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите слово...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+
+                <!-- Упражнение 6: Чей? -->
+                <div class="exercise-item" id="ex6">
+                    <h4>Упражнение 6: Выберите правильный вариант</h4>
+                    <p>This is Anna. ______ dog is black.</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="possessive2" value="his"> His
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="possessive2" value="her"> Her
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="possessive2" value="my"> My
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise6()">Проверить</button>
+                    <div class="exercise-result" id="ex6-result"></div>
+                </div>
+
+                <!-- Упражнение 7: Составьте предложение -->
+                <div class="exercise-item" id="ex7">
+                    <h4>Упражнение 7: Составьте предложение</h4>
+                    <p>Расставьте слова: is / sister / my / This</p>
+                    <input type="text" class="exercise-input" id="ex7-input" placeholder="Введите предложение...">
+                    <button class="exercise-btn" onclick="checkExercise7()">Проверить</button>
+                    <div class="exercise-result" id="ex7-result"></div>
+                </div>
+
+                <!-- Упражнение 8: Множественное число -->
+                <div class="exercise-item" id="ex8">
+                    <h4>Упражнение 8: Напишите во множественном числе</h4>
+                    <p>One child, two ______</p>
+                    <input type="text" class="exercise-input" id="ex8-input" placeholder="Введите слово...">
+                    <button class="exercise-btn" onclick="checkExercise8()">Проверить</button>
+                    <div class="exercise-result" id="ex8-result"></div>
+                </div>
+
+                <!-- Упражнение 9: Описание семьи -->
+                <div class="exercise-item" id="ex9">
+                    <h4>Упражнение 9: Закончите предложение</h4>
+                    <p>My parents have two children: my brother and ______.</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="family3" value="me"> me
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="family3" value="I"> I
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="family3" value="my"> my
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise9()">Проверить</button>
+                    <div class="exercise-result" id="ex9-result"></div>
+                </div>
+
+                <!-- Упражнение 10: Перевод с русского -->
+                <div class="exercise-item" id="ex10">
+                    <h4>Упражнение 10: Переведите</h4>
+                    <p>"У них большая семья"</p>
+                    <input type="text" class="exercise-input" id="ex10-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise10()">Проверить</button>
+                    <div class="exercise-result" id="ex10-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Функции для проверки упражнений
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="family1"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'grandmother';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Мамина мама - это бабушка (grandmother)', '❌ Неправильно. Мамина мама - grandmother');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="possessive"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'his';
+            showResult('ex2-result', isCorrect, '✅ Правильно! У брата - his (его)', '❌ Неправильно. У брата - his (его)');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase();
+            const correctAnswers = [
+                'this is my sister',
+                'this is my sister.',
+                'she is my sister',
+                'she\'s my sister'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex3-result', isCorrect, '✅ Правильно! "This is my sister"', '❌ Неправильно. Правильно: "This is my sister"');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const selected = document.querySelector('input[name="family2"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'uncle';
+            showResult('ex4-result', isCorrect, '✅ Правильно! Брат отца - это дядя (uncle)', '❌ Неправильно. Брат отца - uncle');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'parents';
+            showResult('ex5-result', isCorrect, '✅ Правильно! Parents - родители', '❌ Неправильно. Parents - родители');
+        }
+
+        // Упражнение 6
+        function checkExercise6() {
+            const selected = document.querySelector('input[name="possessive2"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'her';
+            showResult('ex6-result', isCorrect, '✅ Правильно! Анна - девочка, поэтому her', '❌ Неправильно. Анна - она, поэтому her');
+        }
+
+        // Упражнение 7
+        function checkExercise7() {
+            const answer = document.getElementById('ex7-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'this is my sister' || answer === 'this is my sister.';
+            showResult('ex7-result', isCorrect, '✅ Правильно! This is my sister', '❌ Неправильно. Правильно: This is my sister');
+        }
+
+        // Упражнение 8
+        function checkExercise8() {
+            const answer = document.getElementById('ex8-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'children';
+            showResult('ex8-result', isCorrect, '✅ Правильно! One child, two children', '❌ Неправильно. Множественное число child - children');
+        }
+
+        // Упражнение 9
+        function checkExercise9() {
+            const selected = document.querySelector('input[name="family3"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'me';
+            showResult('ex9-result', isCorrect, '✅ Правильно! my brother and me (я)', '❌ Неправильно. Правильно: my brother and me');
+        }
+
+        // Упражнение 10
+        function checkExercise10() {
+            const answer = document.getElementById('ex10-input').value.trim().toLowerCase();
+            const correctAnswers = [
+                'they have a big family',
+                'they have a big family.',
+                'their family is big',
+                'their family is big.'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex10-result', isCorrect, '✅ Правильно! "They have a big family"', '❌ Неправильно. Правильно: "They have a big family"');
+        }
+    </script>
+</body>
+</html>

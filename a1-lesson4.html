@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 Урок 4: Еда и напитки - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .food-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .food-category {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1rem;
+        }
+        
+        .food-category h4 {
+            color: var(--orange);
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+        
+        .food-category ul {
+            list-style: none;
+        }
+        
+        .food-category li {
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed var(--cream);
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .phrase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .phrase-table td {
+            padding: 0.8rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .phrase-table tr:first-child {
+            background: var(--navy);
+            color: white;
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="a1-lesson3.html" class="nav-arrow">←</a>
+                    <a href="a1-lesson5.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">A1 • Урок 4</span>
+                <h1>Еда и напитки</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Продукты (Food)</h3>
+                    
+                    <div class="food-categories">
+                        <div class="food-category">
+                            <h4>🍎 Фрукты</h4>
+                            <ul>
+                                <li>apple - яблоко</li>
+                                <li>banana - банан</li>
+                                <li>orange - апельсин</li>
+                                <li>lemon - лимон</li>
+                                <li>strawberry - клубника</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="food-category">
+                            <h4>🥦 Овощи</h4>
+                            <ul>
+                                <li>potato - картофель</li>
+                                <li>tomato - помидор</li>
+                                <li>cucumber - огурец</li>
+                                <li>carrot - морковь</li>
+                                <li>onion - лук</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="food-category">
+                            <h4>🥩 Мясо и рыба</h4>
+                            <ul>
+                                <li>meat - мясо</li>
+                                <li>chicken - курица</li>
+                                <li>fish - рыба</li>
+                                <li>beef - говядина</li>
+                                <li>pork - свинина</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="food-category">
+                            <h4>🥛 Напитки</h4>
+                            <ul>
+                                <li>water - вода</li>
+                                <li>tea - чай</li>
+                                <li>coffee - кофе</li>
+                                <li>milk - молоко</li>
+                                <li>juice - сок</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory-block">
+                    <h3>I like / I don't like</h3>
+                    <div class="example-box">
+                        <p><span class="highlight">I like apples.</span> - Я люблю яблоки.</p>
+                        <p><span class="highlight">I don't like coffee.</span> - Я не люблю кофе.</p>
+                        <p><span class="highlight">Do you like tea?</span> - Ты любишь чай?</p>
+                        <p><span class="highlight">Yes, I do. / No, I don't.</span> - Да / Нет.</p>
+                    </div>
+                </div>
+
+                <div class="theory-block">
+                    <h3>В ресторане (In a restaurant)</h3>
+                    <table class="phrase-table">
+                        <tr>
+                            <td><strong>Русский</strong></td>
+                            <td><strong>Английский</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Я бы хотел...</td>
+                            <td>I would like... / I'd like...</td>
+                        </tr>
+                        <tr>
+                            <td>Меню, пожалуйста</td>
+                            <td>The menu, please</td>
+                        </tr>
+                        <tr>
+                            <td>Счет, пожалуйста</td>
+                            <td>The bill, please</td>
+                        </tr>
+                        <tr>
+                            <td>Что вы порекомендуете?</td>
+                            <td>What do you recommend?</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">Apple</span><span class="vocab-translation">яблоко</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Banana</span><span class="vocab-translation">банан</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Bread</span><span class="vocab-translation">хлеб</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Butter</span><span class="vocab-translation">масло</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Cheese</span><span class="vocab-translation">сыр</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Egg</span><span class="vocab-translation">яйцо</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Milk</span><span class="vocab-translation">молоко</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Water</span><span class="vocab-translation">вода</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Tea</span><span class="vocab-translation">чай</span></div>
+                    <div class="vocab-card"><span class="vocab-word">Coffee</span><span class="vocab-translation">кофе</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Фрукт или овощ? -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Что это?</h4>
+                    <p>Carrot - это...</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="food1" value="fruit"> фрукт
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="food1" value="vegetable"> овощ
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="food1" value="drink"> напиток
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: I like -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Как сказать "Я люблю бананы"?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="like" value="wrong1"> I like banana
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="like" value="wrong2"> I likes bananas
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="like" value="correct"> I like bananas
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Перевод напитков -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Переведите</h4>
+                    <p>"orange juice" - это...</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="drink" value="apple"> яблочный сок
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="drink" value="orange"> апельсиновый сок
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="drink" value="tomato"> томатный сок
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: В ресторане -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Как попросить меню?</h4>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите фразу...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Что не так? -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Найдите лишнее слово</h4>
+                    <p>apple, banana, carrot, orange</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Какое слово лишнее?">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+
+                <!-- Упражнение 6: I don't like -->
+                <div class="exercise-item" id="ex6">
+                    <h4>Упражнение 6: Скажите, что вы не любите кофе</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="dontlike" value="no1"> I no like coffee
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="dontlike" value="no2"> I don't like coffee
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="dontlike" value="no3"> I not like coffee
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise6()">Проверить</button>
+                    <div class="exercise-result" id="ex6-result"></div>
+                </div>
+
+                <!-- Упражнение 7: Заказ в ресторане -->
+                <div class="exercise-item" id="ex7">
+                    <h4>Упражнение 7: Как заказать чай?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="order" value="give"> Give me tea
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="order" value="want"> I want tea
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="order" value="would"> I would like tea
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise7()">Проверить</button>
+                    <div class="exercise-result" id="ex7-result"></div>
+                </div>
+
+                <!-- Упражнение 8: Множественное число -->
+                <div class="exercise-item" id="ex8">
+                    <h4>Упражнение 8: Напишите во множественном числе</h4>
+                    <p>One potato, two ______</p>
+                    <input type="text" class="exercise-input" id="ex8-input" placeholder="Введите слово...">
+                    <button class="exercise-btn" onclick="checkExercise8()">Проверить</button>
+                    <div class="exercise-result" id="ex8-result"></div>
+                </div>
+
+                <!-- Упражнение 9: Завтрак -->
+                <div class="exercise-item" id="ex9">
+                    <h4>Упражнение 9: Что обычно едят на завтрак?</h4>
+                    <p>Выберите типичный завтрак:</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="breakfast" value="soup"> soup
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="breakfast" value="eggs"> eggs and toast
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="breakfast" value="meat"> meat and potatoes
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise9()">Проверить</button>
+                    <div class="exercise-result" id="ex9-result"></div>
+                </div>
+
+                <!-- Упражнение 10: Составьте диалог -->
+                <div class="exercise-item" id="ex10">
+                    <h4>Упражнение 10: Что ответит официант?</h4>
+                    <p>- I would like coffee, please.</p>
+                    <p>- _________________</p>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="waiter" value="yes"> Yes, I like
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="waiter" value="ok"> OK, thank you
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="waiter" value="coming"> Coming right up
+                        </label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise10()">Проверить</button>
+                    <div class="exercise-result" id="ex10-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Функции для проверки упражнений
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="food1"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'vegetable';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Carrot - это овощ (vegetable)', '❌ Неправильно. Carrot - это морковь, овощ');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="like"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'correct';
+            showResult('ex2-result', isCorrect, '✅ Правильно! I like bananas', '❌ Неправильно. Правильно: I like bananas (я люблю бананы)');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="drink"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'orange';
+            showResult('ex3-result', isCorrect, '✅ Правильно! Orange juice - апельсиновый сок', '❌ Неправильно. Orange - апельсин, значит orange juice - апельсиновый сок');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const correctAnswers = [
+                'the menu please',
+                'menu please',
+                'the menu, please',
+                'can i have the menu',
+                'i would like the menu'
+            ];
+            const isCorrect = correctAnswers.some(phrase => answer.includes(phrase));
+            showResult('ex4-result', isCorrect, '✅ Правильно! "The menu, please"', '❌ Неправильно. Нужно сказать: "The menu, please"');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'carrot';
+            showResult('ex5-result', isCorrect, '✅ Правильно! Carrot (морковь) - овощ, остальные фрукты', '❌ Неправильно. Лишнее слово - carrot (это овощ)');
+        }
+
+        // Упражнение 6
+        function checkExercise6() {
+            const selected = document.querySelector('input[name="dontlike"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'no2';
+            showResult('ex6-result', isCorrect, '✅ Правильно! I don\'t like coffee', '❌ Неправильно. Правильно: I don\'t like coffee');
+        }
+
+        // Упражнение 7
+        function checkExercise7() {
+            const selected = document.querySelector('input[name="order"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'would';
+            showResult('ex7-result', isCorrect, '✅ Правильно! "I would like tea" - вежливая форма заказа', '❌ Неправильно. Лучше использовать вежливую форму: "I would like tea"');
+        }
+
+        // Упражнение 8
+        function checkExercise8() {
+            const answer = document.getElementById('ex8-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'potatoes';
+            showResult('ex8-result', isCorrect, '✅ Правильно! One potato, two potatoes', '❌ Неправильно. Множественное число potato - potatoes');
+        }
+
+        // Упражнение 9
+        function checkExercise9() {
+            const selected = document.querySelector('input[name="breakfast"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'eggs';
+            showResult('ex9-result', isCorrect, '✅ Правильно! На завтрак обычно едят яйца и тосты', '❌ Неправильно. Типичный завтрак - eggs and toast');
+        }
+
+        // Упражнение 10
+        function checkExercise10() {
+            const selected = document.querySelector('input[name="waiter"]:checked');
+            if (!selected) {
+                alert('Пожалуйста, выберите ответ');
+                return;
+            }
+            const isCorrect = selected.value === 'coming';
+            showResult('ex10-result', isCorrect, '✅ Правильно! "Coming right up" - "Сейчас будет"', '❌ Неправильно. Официант обычно говорит "Coming right up"');
+        }
+    </script>
+</body>
+</html>

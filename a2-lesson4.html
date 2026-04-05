@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2 Урок 4: Покупки и деньги - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .shopping-dialogue {
+            background: white;
+            border: 2px solid var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .shopping-dialogue p {
+            margin-bottom: 0.8rem;
+        }
+        
+        .shop-assistant {
+            color: var(--orange);
+            font-weight: 600;
+        }
+        
+        .customer {
+            color: var(--navy);
+            font-weight: 600;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="a2-lesson3.html" class="nav-arrow">←</a>
+                    <a href="a2-lesson5.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">A2 • Урок 4</span>
+                <h1>Покупки и деньги</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Полезные фразы в магазине (Shopping phrases)</h3>
+                    
+                    <h4>Вопросы продавца (Shop assistant):</h4>
+                    <div class="example-box">
+                        <p><span class="highlight">Can I help you?</span> (Могу я вам помочь?)</p>
+                        <p><span class="highlight">What size are you?</span> (Какой у вас размер?)</p>
+                        <p><span class="highlight">How would you like to pay?</span> (Как вы хотите оплатить?)</p>
+                    </div>
+                    
+                    <h4>Вопросы покупателя (Customer):</h4>
+                    <div class="example-box">
+                        <p><span class="highlight">How much is it?</span> / <span class="highlight">How much does it cost?</span> (Сколько это стоит?)</p>
+                        <p><span class="highlight">Can I try this on?</span> (Можно это примерить?)</p>
+                        <p><span class="highlight">Do you have this in a different size/color?</span> (У вас есть это другого размера/цвета?)</p>
+                        <p><span class="highlight">I'm just looking, thanks.</span> (Я просто смотрю, спасибо.)</p>
+                        <p><span class="highlight">I'll take it.</span> (Я возьму это.)</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Диалог в магазине одежды</h3>
+                    <div class="shopping-dialogue">
+                        <p><span class="shop-assistant">Shop assistant:</span> Hello! Can I help you?</p>
+                        <p><span class="customer">Customer:</span> Yes, please. I like this dress. Can I try it on?</p>
+                        <p><span class="shop-assistant">Shop assistant:</span> Of course. The fitting rooms are over there.</p>
+                        <p><span class="customer">Customer:</span> (after trying) It's too small. Do you have it in a larger size?</p>
+                        <p><span class="shop-assistant">Shop assistant:</span> Yes, here you are.</p>
+                        <p><span class="customer">Customer:</span> Perfect! How much is it?</p>
+                        <p><span class="shop-assistant">Shop assistant:</span> It's $45.</p>
+                        <p><span class="customer">Customer:</span> OK, I'll take it. Can I pay by card?</p>
+                        <p><span class="shop-assistant">Shop assistant:</span> Yes, of course.</p>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+    <h3>Money & Prices (Деньги и цены)</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
+        <!-- Карточка 1: Adjectives for prices -->
+        <div style="background: linear-gradient(135deg, #fff9f0 0%, #fff 100%); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(243, 112, 30, 0.1); border: 1px solid rgba(243, 112, 30, 0.2);">
+            <h4 style="color: var(--orange); margin-bottom: 1.2rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.5rem;">💰</span> Adjectives for prices
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="background: #e8f5e9; color: #2e7d32; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">CHEAP</span>
+                    <span style="flex: 1; font-weight: 500;">дешевый</span>
+                    <span style="color: var(--navy); font-style: italic;">"This T-shirt is cheap."</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="background: #ffebee; color: #c62828; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">EXPENSIVE</span>
+                    <span style="flex: 1; font-weight: 500;">дорогой</span>
+                    <span style="color: var(--navy); font-style: italic;">"That car is expensive."</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="background: #fff3e0; color: #ef6c00; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">ON SALE</span>
+                    <span style="flex: 1; font-weight: 500;">на распродаже</span>
+                    <span style="color: var(--navy); font-style: italic;">"These shoes are on sale."</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+                    <span style="background: #e0f2f1; color: #00695c; padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">FREE</span>
+                    <span style="flex: 1; font-weight: 500;">бесплатно</span>
+                    <span style="color: var(--navy); font-style: italic;">"Delivery is free."</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Карточка 2: Shopping nouns -->
+        <div style="background: linear-gradient(135deg, #f0f7ff 0%, #fff 100%); border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(75, 96, 127, 0.1); border: 1px solid rgba(75, 96, 127, 0.2);">
+            <h4 style="color: var(--navy); margin-bottom: 1.2rem; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 1.5rem;">🏷️</span> Shopping nouns
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px;">
+                    <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">DISCOUNT</span>
+                    <span style="flex: 1;">скидка</span>
+                    <span style="color: var(--orange);">-20%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px;">
+                    <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">PRICE</span>
+                    <span style="flex: 1;">цена</span>
+                    <span style="color: var(--orange);">$45</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px;">
+                    <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">RECEIPT</span>
+                    <span style="flex: 1;">чек</span>
+                    <span style="color: var(--orange);">🧾</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; padding: 0.5rem; background: white; border-radius: 12px;">
+                    <span style="background: var(--light-cream); padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.8rem;">REFUND</span>
+                    <span style="flex: 1;">возврат</span>
+                    <span style="color: var(--orange);">↩️</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Таблица валют и способов оплаты -->
+    <div style="background: white; border-radius: 20px; padding: 1.5rem; margin-top: 1.5rem; box-shadow: 0 5px 20px rgba(0,0,0,0.03); border: 2px dashed var(--light-cream);">
+        <h4 style="color: var(--orange); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 1.5rem;">💳</span> Payment & Currency
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+            <div style="text-align: center; padding: 1rem; background: var(--light-cream); border-radius: 15px;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">💵</div>
+                <div style="font-weight: 700; color: var(--navy);">cash</div>
+                <div style="font-size: 0.9rem; color: var(--dark-navy);">наличные</div>
+            </div>
+            <div style="text-align: center; padding: 1rem; background: var(--light-cream); border-radius: 15px;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">💳</div>
+                <div style="font-weight: 700; color: var(--navy);">card</div>
+                <div style="font-size: 0.9rem; color: var(--dark-navy);">карта</div>
+            </div>
+            <div style="text-align: center; padding: 1rem; background: var(--light-cream); border-radius: 15px;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                <div style="font-weight: 700; color: var(--navy);">contactless</div>
+                <div style="font-size: 0.9rem; color: var(--dark-navy);">бесконтактно</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока (Покупки)</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">shop / store</span><span class="vocab-translation">магазин</span></div>
+                    <div class="vocab-card"><span class="vocab-word">supermarket</span><span class="vocab-translation">супермаркет</span></div>
+                    <div class="vocab-card"><span class="vocab-word">shopping centre</span><span class="vocab-translation">торговый центр</span></div>
+                    <div class="vocab-card"><span class="vocab-word">changing room</span><span class="vocab-translation">примерочная</span></div>
+                    <div class="vocab-card"><span class="vocab-word">cash</span><span class="vocab-translation">наличные</span></div>
+                    <div class="vocab-card"><span class="vocab-word">credit card</span><span class="vocab-translation">кредитная карта</span></div>
+                    <div class="vocab-card"><span class="vocab-word">size</span><span class="vocab-translation">размер</span></div>
+                    <div class="vocab-card"><span class="vocab-word">colour</span><span class="vocab-translation">цвет</span></div>
+                    <div class="vocab-card"><span class="vocab-word">basket</span><span class="vocab-translation">корзина</span></div>
+                    <div class="vocab-card"><span class="vocab-word">trolley</span><span class="vocab-translation">тележка</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: В магазине -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Что скажет продавец?</h4>
+                    <p>Вы заходите в магазин. Продавец подходит и говорит:</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="how much"> How much is it?</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="can i help"> Can I help you?</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="i'll take it"> I'll take it</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Как спросить цену? -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Как спросить цену?</h4>
+                    <p>Выберите правильный вопрос:</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex2" value="what price"> What price it is?</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="how cost"> How cost it?</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="how much"> How much is it?</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Примерка -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Как попросить примерку?</h4>
+                    <p>Вставьте пропущенное слово: "Can I ______ this on?"</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите слово...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Перевод -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Переведите</h4>
+                    <p>"Это слишком дорого. У вас есть что-нибудь дешевле?"</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Диалог -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Завершите диалог</h4>
+                    <p>Продавец: "How would you like to pay?"</p>
+                    <p>Вы отвечаете: "______"</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex5" value="by card"> By card, please</label>
+                        <label class="radio-option"><input type="radio" name="ex5" value="try it on"> Can I try it on?</label>
+                        <label class="radio-option"><input type="radio" name="ex5" value="what size"> What size?</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'can i help';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Продавец спрашивает "Can I help you?"', '❌ Неправильно. Продавец спрашивает "Can I help you?"');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'how much';
+            showResult('ex2-result', isCorrect, '✅ Правильно! "How much is it?"', '❌ Неправильно. Правильно: "How much is it?"');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'try';
+            showResult('ex3-result', isCorrect, '✅ Правильно! "Can I try this on?"', '❌ Неправильно. Нужно слово "try" (примерять)');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'it\'s too expensive do you have anything cheaper',
+                'it is too expensive do you have anything cheaper',
+                'this is too expensive do you have anything cheaper'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex4-result', isCorrect, '✅ Правильно! "It\'s too expensive. Do you have anything cheaper?"', '❌ Неправильно. Правильно: "It\'s too expensive. Do you have anything cheaper?"');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const selected = document.querySelector('input[name="ex5"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'by card';
+            showResult('ex5-result', isCorrect, '✅ Правильно! "By card, please"', '❌ Неправильно. Продавец спрашивает про оплату, отвечаем "By card, please" или "Cash, please"');
+        }
+    </script>
+</body>
+</html>

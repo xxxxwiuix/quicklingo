@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Урок 3: Modals Advanced - Продвинутые модальные глаголы - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .modals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .modal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--light-cream);
+            transition: transform 0.3s;
+        }
+        
+        .modal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--orange);
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .modal-degree {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            background: var(--light-cream);
+            border-radius: 10px;
+        }
+        
+        .certainty-meter {
+            width: 100px;
+            height: 10px;
+            background: linear-gradient(90deg, #4caf50 0%, #ffc107 50%, #f44336 100%);
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .certainty-indicator {
+            width: 4px;
+            height: 15px;
+            background: var(--navy);
+            position: absolute;
+            top: -2.5px;
+            border-radius: 2px;
+        }
+        
+        .speculation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .speculation-table th {
+            background: var(--navy);
+            color: white;
+            padding: 1rem;
+        }
+        
+        .speculation-table td {
+            padding: 1rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .modal-perfect {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .past-modal-examples {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="b2-lesson2.html" class="nav-arrow">←</a>
+                    <a href="b2-lesson4.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">B2 • Урок 3</span>
+                <h1>Modals Advanced (Продвинутые модальные глаголы)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Степень уверенности (Degrees of certainty)</h3>
+                    
+                    <div class="modals-grid">
+                        <div class="modal-card">
+                            <div class="modal-title">🔮 Уверенность в настоящем</div>
+                            
+                            <div class="modal-degree">
+                                <span>100% уверен</span>
+                                <div class="certainty-meter">
+                                    <div class="certainty-indicator" style="left: 90%;"></div>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <p><span class="highlight">He must be</span> at home. The lights are on.</p>
+                                <p>(Должно быть, он дома.)</p>
+                            </div>
+                            
+                            <div class="modal-degree">
+                                <span>50% уверен</span>
+                                <div class="certainty-meter">
+                                    <div class="certainty-indicator" style="left: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <p><span class="highlight">He might be</span> at home. I'm not sure.</p>
+                                <p>(Возможно, он дома.)</p>
+                            </div>
+                            
+                            <div class="modal-degree">
+                                <span>0% уверен</span>
+                                <div class="certainty-meter">
+                                    <div class="certainty-indicator" style="left: 10%;"></div>
+                                </div>
+                            </div>
+                            <div class="example-box">
+                                <p><span class="highlight">He can't be</span> at home. His car isn't there.</p>
+                                <p>(Не может быть, чтобы он был дома.)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="modal-card">
+                            <div class="modal-title">📊 Шкала уверенности</div>
+                            
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td><strong>must</strong></td>
+                                    <td>должно быть (уверенность)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>should/ought to</strong></td>
+                                    <td>должен бы (вероятно)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>may</strong></td>
+                                    <td>может быть</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>might</strong></td>
+                                    <td>возможно (менее уверенно)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>could</strong></td>
+                                    <td>мог бы</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>can't</strong></td>
+                                    <td>не может быть</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Модальные глаголы для прошлого (Modal Perfect)</h3>
+                    
+                    <div class="modal-perfect">
+                        <h4 style="color: #7b1fa2; margin-bottom: 1rem;">⏪ Modal + have + V3</h4>
+                        
+                        <table class="speculation-table">
+                            <tr>
+                                <th>Modal</th>
+                                <th>Meaning</th>
+                                <th>Example</th>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">must have + V3</span></td>
+                                <td>должно быть (в прошлом)</td>
+                                <td>She must have forgotten about the meeting.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">might/may/could have + V3</span></td>
+                                <td>возможно (в прошлом)</td>
+                                <td>He might have missed the train.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">can't have + V3</span></td>
+                                <td>не может быть, чтобы</td>
+                                <td>They can't have left already.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">should have + V3</span></td>
+                                <td>следовало бы (но не сделал)</td>
+                                <td>I should have studied more.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">would have + V3</span></td>
+                                <td>сделал бы (но не сделал)</td>
+                                <td>I would have helped, but I was busy.</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="past-modal-examples">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Критика прошлого:</strong></p>
+                                <p><span class="highlight">You should have told</span> me earlier.</p>
+                                <p>(Тебе следовало сказать мне раньше.)</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><strong>Сожаление:</strong></p>
+                                <p><span class="highlight">I shouldn't have said</span> that.</p>
+                                <p>(Мне не следовало этого говорить.)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Особые случаи использования</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: var(--light-cream); padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--navy);">🔹 Needn't have vs Didn't need to</h4>
+                            <div class="example-box" style="background: white;">
+                                <p><span class="highlight">I needn't have bought</span> milk. (Я купил, но не нужно было)</p>
+                                <p><span class="highlight">I didn't need to buy</span> milk. (Я не купил, и не нужно было)</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-cream); padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--navy);">🔸 Had better</h4>
+                            <div class="example-box" style="background: white;">
+                                <p><span class="highlight">You'd better go</span> now.</p>
+                                <p>(Тебе лучше пойти сейчас.)</p>
+                                <p style="font-size: 0.9rem;">(совет с последствиями)</p>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-cream); padding: 1.5rem; border-radius: 15px;">
+                            <h4 style="color: var(--navy);">🔹 Be supposed to</h4>
+                            <div class="example-box" style="background: white;">
+                                <p><span class="highlight">The train was supposed to arrive</span> at 5.</p>
+                                <p>(Поезд должен был прибыть в 5.)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>💡 Запомните!</strong> После модальных глаголов (must, might, could, should и т.д.) всегда идет инфинитив <span class="highlight">без частицы to</span> (кроме ought to).</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока (Modals vocabulary)</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">certainty</span><span class="vocab-translation">уверенность</span></div>
+                    <div class="vocab-card"><span class="vocab-word">possibility</span><span class="vocab-translation">возможность</span></div>
+                    <div class="vocab-card"><span class="vocab-word">obligation</span><span class="vocab-translation">обязанность</span></div>
+                    <div class="vocab-card"><span class="vocab-word">necessity</span><span class="vocab-translation">необходимость</span></div>
+                    <div class="vocab-card"><span class="vocab-word">prohibition</span><span class="vocab-translation">запрет</span></div>
+                    <div class="vocab-card"><span class="vocab-word">assumption</span><span class="vocab-translation">предположение</span></div>
+                    <div class="vocab-card"><span class="vocab-word">criticism</span><span class="vocab-translation">критика</span></div>
+                    <div class="vocab-card"><span class="vocab-word">regret</span><span class="vocab-translation">сожаление</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Speculation about present -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Предположение о настоящем</h4>
+                    <p>The lights are on. He ______ be at home. (уверенность)</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="might"> might</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="must"> must</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="can't"> can't</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Modal Perfect -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Modal Perfect (прошлое)</h4>
+                    <p>He's not here. He ______ (leave) early.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите might/must + have + V3...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Критика прошлого -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Критика прошлого</h4>
+                    <p>You made a mistake. You ______ (be) more careful.</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите should have + V3...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Can't have -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Can't have</h4>
+                    <p>He left 5 minutes ago. He ______ (arrive) yet.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите can't have + V3...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Тебе следовало позвонить мне вчера."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'must';
+            showResult('ex1-result', isCorrect, '✅ Правильно! must be (уверенность)', '❌ Неправильно. The lights are on - уверенность: must be');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const correctAnswers = ['might have left', 'may have left', 'could have left', 'must have left'];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex2-result', isCorrect, '✅ Правильно! He might have left early.', '❌ Неправильно. Используйте might/may/could/must + have + left');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'should have been';
+            showResult('ex3-result', isCorrect, '✅ Правильно! You should have been more careful.', '❌ Неправильно. Критика: should have been');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'can\'t have arrived' || answer === 'cannot have arrived';
+            showResult('ex4-result', isCorrect, '✅ Правильно! He can\'t have arrived yet.', '❌ Неправильно. can\'t have arrived');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'you should have called me yesterday',
+                'you should have phoned me yesterday'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! You should have called me yesterday.', '❌ Неправильно. Правильно: You should have called me yesterday.');
+        }
+    </script>
+</body>
+</html>

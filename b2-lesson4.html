@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 Урок 4: Inversion - Инверсия - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .inversion-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .normal-order {
+            background: #e8f5e9;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .inversion-order {
+            background: #fff3e0;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        
+        .arrow-icon {
+            font-size: 2rem;
+            text-align: center;
+            color: var(--orange);
+        }
+        
+        .inversion-rule {
+            background: linear-gradient(135deg, #f9f9f9 0%, #fff 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 6px solid var(--orange);
+        }
+        
+        .negative-inversion {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .inversion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .inversion-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .inversion-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="b2-lesson3.html" class="nav-arrow">←</a>
+                    <a href="b2-lesson5.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">B2 • Урок 4</span>
+                <h1>Inversion (Инверсия)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое инверсия?</h3>
+                    
+                    <div class="inversion-comparison">
+                        <div class="normal-order">
+                            <h4 style="color: #2e7d32; margin-bottom: 1rem;">📌 Нормальный порядок слов</h4>
+                            <div class="example-box" style="background: white;">
+                                <p><span class="highlight">Subject + Verb</span></p>
+                                <p>I have never seen such beauty.</p>
+                                <p>(Subject: I, Verb: have seen)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="inversion-order">
+                            <h4 style="color: #ef6c00; margin-bottom: 1rem;">🔄 Инверсия</h4>
+                            <div class="example-box" style="background: white;">
+                                <p><span class="highlight">Auxiliary + Subject + Verb</span></p>
+                                <p>Never have I seen such beauty.</p>
+                                <p>(Aux: have, Subject: I, Verb: seen)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>Инверсия используется для <span class="highlight">эмфазы (выделения)</span> и в <span class="highlight">формальном английском</span>.</p>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Инверсия с отрицательными наречиями</h3>
+                    
+                    <div class="negative-inversion">
+                        <h4 style="color: #c62828; margin-bottom: 1rem;">⚠️ Negative adverbials</h4>
+                        
+                        <div class="inversion-grid">
+                            <div class="inversion-item">
+                                <span class="highlight">Never</span>
+                                <p>Never have I been so happy.</p>
+                                <small>(Никогда я не был так счастлив.)</small>
+                            </div>
+                            <div class="inversion-item">
+                                <span class="highlight">Rarely</span>
+                                <p>Rarely do we see such talent.</p>
+                                <small>(Редко мы видим такой талант.)</small>
+                            </div>
+                            <div class="inversion-item">
+                                <span class="highlight">Seldom</span>
+                                <p>Seldom does she eat meat.</p>
+                                <small>(Редко она ест мясо.)</small>
+                            </div>
+                            <div class="inversion-item">
+                                <span class="highlight">Hardly ever</span>
+                                <p>Hardly ever do they call.</p>
+                                <small>(Почти никогда они не звонят.)</small>
+                            </div>
+                            <div class="inversion-item">
+                                <span class="highlight">No sooner... than</span>
+                                <p>No sooner had I arrived than it started to rain.</p>
+                                <small>(Как только я приехал, пошел дождь.)</small>
+                            </div>
+                            <div class="inversion-item">
+                                <span class="highlight">Not only... but also</span>
+                                <p>Not only did she pass, but she got an A.</p>
+                                <small>(Она не только сдала, но и получила пятерку.)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Инверсия с "Only"</h3>
+                    
+                    <div class="inversion-rule">
+                        <p><span class="highlight">Only + time expression / prepositional phrase</span></p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p>Only <span class="highlight">after the war</span> did they return home.</p>
+                                <small>(Только после войны они вернулись домой.)</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p>Only <span class="highlight">when I saw him</span> did I understand.</p>
+                                <small>(Только когда я увидел его, я понял.)</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p>Only <span class="highlight">then</span> did she realize her mistake.</p>
+                                <small>(Только тогда она осознала свою ошибку.)</small>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p>Only <span class="highlight">in London</span> can you find such shops.</p>
+                                <small>(Только в Лондоне можно найти такие магазины.)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Инверсия в условных предложениях</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>First Conditional:</strong></p>
+                            <p><span class="highlight">Should you need</span> help, call me.</p>
+                            <small>(Если тебе нужна помощь, позвони мне.)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>Second Conditional:</strong></p>
+                            <p><span class="highlight">Were I you</span>, I would go.</p>
+                            <small>(На твоем месте я бы пошел.)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px;">
+                            <p><strong>Third Conditional:</strong></p>
+                            <p><span class="highlight">Had I known</span>, I would have told you.</p>
+                            <small>(Если бы я знал, я бы сказал.)</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Инверсия с "So" и "Such"</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="example-box">
+                            <p><span class="highlight">So beautiful was the view</span> that we couldn't leave.</p>
+                            <p>(Вид был таким красивым, что мы не могли уйти.)</p>
+                        </div>
+                        <div class="example-box">
+                            <p><span class="highlight">Such was her beauty</span> that everyone stared.</p>
+                            <p>(Ее красота была такой, что все смотрели.)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Запомните!</strong> Инверсия используется в формальном и литературном английском. В разговорной речи мы обычно используем нормальный порядок слов.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Словарь урока (Inversion markers)</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">never</span><span class="vocab-translation">никогда</span></div>
+                    <div class="vocab-card"><span class="vocab-word">rarely</span><span class="vocab-translation">редко</span></div>
+                    <div class="vocab-card"><span class="vocab-word">seldom</span><span class="vocab-translation">редко</span></div>
+                    <div class="vocab-card"><span class="vocab-word">hardly ever</span><span class="vocab-translation">почти никогда</span></div>
+                    <div class="vocab-card"><span class="vocab-word">no sooner</span><span class="vocab-translation">как только</span></div>
+                    <div class="vocab-card"><span class="vocab-word">not only</span><span class="vocab-translation">не только</span></div>
+                    <div class="vocab-card"><span class="vocab-word">only then</span><span class="vocab-translation">только тогда</span></div>
+                    <div class="vocab-card"><span class="vocab-word">under no circumstances</span><span class="vocab-translation">ни при каких обстоятельствах</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Never -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Инверсия с Never</h4>
+                    <p>I have never seen such a beautiful sunset. → Never ______.</p>
+                    <input type="text" class="exercise-input" id="ex1-input" placeholder="Введите предложение с инверсией...">
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Not only -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Инверсия с Not only</h4>
+                    <p>She not only speaks French but also German. → Not only ______.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите предложение с инверсией...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Only after -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Инверсия с Only after</h4>
+                    <p>He understood the problem only after the explanation. → Only after ______.</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите предложение с инверсией...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Conditional inversion -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Инверсия в conditional</h4>
+                    <p>If I had known, I would have helped. → ______ known, I would have helped.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите начало предложения...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите с инверсией</h4>
+                    <p>"Никогда в жизни я не видел такого фильма."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод с инверсией...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const isCorrect = answer === 'have i seen such a beautiful sunset' || answer === 'have i seen such a beautiful sunset.';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Never have I seen such a beautiful sunset.', '❌ Неправильно. Правильно: Never have I seen such a beautiful sunset.');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'not only does she speak french but also german',
+                'not only does she speak french but she also speaks german'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex2-result', isCorrect, '✅ Правильно! Not only does she speak French but also German.', '❌ Неправильно. Правильно: Not only does she speak French but also German.');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const isCorrect = answer === 'the explanation did he understand the problem' || answer === 'the explanation did he understand';
+            showResult('ex3-result', isCorrect, '✅ Правильно! Only after the explanation did he understand the problem.', '❌ Неправильно. Правильно: Only after the explanation did he understand the problem.');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'had i' || answer === 'had i known';
+            showResult('ex4-result', isCorrect, '✅ Правильно! Had I known, I would have helped.', '❌ Неправильно. Правильно: Had I known...');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'never in my life have i seen such a film',
+                'never have i seen such a film in my life'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! Never in my life have I seen such a film.', '❌ Неправильно. Правильно: Never in my life have I seen such a film.');
+        }
+    </script>
+</body>
+</html>

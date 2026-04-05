@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Урок 1: Subjunctive Mood - Сослагательное наклонение - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .subjunctive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .subj-card {
+            background: linear-gradient(135deg, #f5f0ff 0%, #e8e0ff 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.1);
+            border: 1px solid #d1c4e9;
+        }
+        
+        .subj-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #6a1b9a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .subj-formula {
+            background: #6a1b9a;
+            color: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+        
+        .verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .verb-table th {
+            background: var(--navy);
+            color: white;
+            padding: 0.8rem;
+        }
+        
+        .verb-table td {
+            padding: 0.8rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .mandative-verbs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .verb-badge {
+            background: var(--light-cream);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .verb-badge.highlight {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="b2-lesson5.html" class="nav-arrow">←</a>
+                    <a href="c1-lesson2.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C1 • Урок 1</span>
+                <h1>Subjunctive Mood (Сослагательное наклонение)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое Subjunctive Mood?</h3>
+                    <p>Сослагательное наклонение используется для выражения <span class="highlight">желаний, требований, рекомендаций</span> и <span class="highlight">гипотетических ситуаций</span>. В современном английском оно встречается в формальных контекстах.</p>
+                    
+                    <table class="verb-table">
+                        <tr>
+                            <th>Person</th>
+                            <th>Present Subjunctive</th>
+                            <th>Past Subjunctive</th>
+                        </tr>
+                        <tr>
+                            <td>I</td>
+                            <td><span class="highlight">be</span> (not "am")</td>
+                            <td><span class="highlight">were</span> (not "was")</td>
+                        </tr>
+                        <tr>
+                            <td>You</td>
+                            <td><span class="highlight">be</span></td>
+                            <td><span class="highlight">were</span></td>
+                        </tr>
+                        <tr>
+                            <td>He/She/It</td>
+                            <td><span class="highlight">be</span> (not "is")</td>
+                            <td><span class="highlight">were</span> (not "was")</td>
+                        </tr>
+                        <tr>
+                            <td>We</td>
+                            <td><span class="highlight">be</span></td>
+                            <td><span class="highlight">were</span></td>
+                        </tr>
+                        <tr>
+                            <td>They</td>
+                            <td><span class="highlight">be</span></td>
+                            <td><span class="highlight">were</span></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Mandative Subjunctive (После глаголов требования)</h3>
+                    
+                    <div class="subjunctive-grid">
+                        <div class="subj-card">
+                            <div class="subj-title">📋 Verbs of recommendation</div>
+                            <div class="mandative-verbs">
+                                <span class="verb-badge">suggest</span>
+                                <span class="verb-badge">recommend</span>
+                                <span class="verb-badge">propose</span>
+                                <span class="verb-badge">advise</span>
+                                <span class="verb-badge">insist</span>
+                                <span class="verb-badge">demand</span>
+                                <span class="verb-badge">require</span>
+                                <span class="verb-badge">ask</span>
+                            </div>
+                            
+                            <div class="subj-formula">verb + that + subject + (should) + infinitive</div>
+                            
+                            <div class="example-box">
+                                <p><span class="highlight">I suggest that he be</span> promoted.</p>
+                                <p>(Я предлагаю, чтобы его повысили.)</p>
+                                <p><span class="highlight">They recommend that she take</span> a break.</p>
+                                <p>(Они рекомендуют, чтобы она взяла перерыв.)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="subj-card">
+                            <div class="subj-title">📌 Adjectives of importance</div>
+                            <div class="mandative-verbs">
+                                <span class="verb-badge">important</span>
+                                <span class="verb-badge">essential</span>
+                                <span class="verb-badge">vital</span>
+                                <span class="verb-badge">necessary</span>
+                                <span class="verb-badge">crucial</span>
+                                <span class="verb-badge">imperative</span>
+                            </div>
+                            
+                            <div class="subj-formula">It is + adjective + that + subject + infinitive</div>
+                            
+                            <div class="example-box">
+                                <p><span class="highlight">It is essential that she arrive</span> on time.</p>
+                                <p>(Важно, чтобы она приехала вовремя.)</p>
+                                <p><span class="highlight">It is vital that he be</span> informed.</p>
+                                <p>(Жизненно важно, чтобы он был проинформирован.)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Were-subjunctive (Для гипотетических ситуаций)</h3>
+                    
+                    <div style="background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%); border-radius: 20px; padding: 1.5rem; margin: 1.5rem 0;">
+                        <h4 style="color: #0277bd; margin-bottom: 1rem;">🔮 Hypothetical situations</h4>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><span class="highlight">If I were you</span>, I would wait.</p>
+                                <p>(На твоем месте я бы подождал.)</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><span class="highlight">I wish I were</span> taller.</p>
+                                <p>(Хотел бы я быть выше.)</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><span class="highlight">If she were here</span>, she would know.</p>
+                                <p>(Если бы она была здесь, она бы знала.)</p>
+                            </div>
+                            <div style="background: white; padding: 1rem; border-radius: 10px;">
+                                <p><span class="highlight">He acts as if he were</span> the boss.</p>
+                                <p>(Он ведет себя так, как будто он начальник.)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Fixed expressions (Устойчивые выражения)</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <span class="highlight">God save the King!</span>
+                            <small>(Боже, храни Короля!)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <span class="highlight">Long live the Queen!</span>
+                            <small>(Да здравствует Королева!)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <span class="highlight">Be that as it may</span>
+                            <small>(Как бы то ни было)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <span class="highlight">Heaven forbid!</span>
+                            <small>(Боже упаси!)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <span class="highlight">Come what may</span>
+                            <small>(Будь что будет)</small>
+                        </div>
+                        <div style="background: var(--light-cream); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <span class="highlight">Suffice it to say</span>
+                            <small>(Достаточно сказать)</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> В современном английском часто используют "should" вместо subjunctive, особенно в британском английском:</p>
+                    <p>I suggest that he <span class="highlight">should go</span>. (вместо "he go")</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Subjunctive Triggers</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">suggest</span><span class="vocab-translation">предлагать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">recommend</span><span class="vocab-translation">рекомендовать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">insist</span><span class="vocab-translation">настаивать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">demand</span><span class="vocab-translation">требовать</span></div>
+                    <div class="vocab-card"><span class="vocab-word">essential</span><span class="vocab-translation">существенный</span></div>
+                    <div class="vocab-card"><span class="vocab-word">vital</span><span class="vocab-translation">жизненно важный</span></div>
+                    <div class="vocab-card"><span class="vocab-word">imperative</span><span class="vocab-translation">крайне важный</span></div>
+                    <div class="vocab-card"><span class="vocab-word">crucial</span><span class="vocab-translation">решающий</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Mandative Subjunctive -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Mandative Subjunctive</h4>
+                    <p>I suggest that he ______ (arrive) early.</p>
+                    <input type="text" class="exercise-input" id="ex1-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: It is essential that -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: It is essential that</h4>
+                    <p>It is essential that she ______ (be) present.</p>
+                    <input type="text" class="exercise-input" id="ex2-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: If I were you -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: If I were you</h4>
+                    <p>If I ______ (be) you, I would study more.</p>
+                    <input type="text" class="exercise-input" id="ex3-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Wish -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: I wish...</h4>
+                    <p>I wish I ______ (be) rich.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите правильную форму...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Перевод -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Переведите</h4>
+                    <p>"Важно, чтобы он понял это."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите перевод...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const answer = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'arrive' || answer === 'should arrive';
+            showResult('ex1-result', isCorrect, '✅ Правильно! I suggest that he arrive early.', '❌ Неправильно. Subjunctive: arrive (без окончания)');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const answer = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'be' || answer === 'should be';
+            showResult('ex2-result', isCorrect, '✅ Правильно! It is essential that she be present.', '❌ Неправильно. Subjunctive: be');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const answer = document.getElementById('ex3-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'were';
+            showResult('ex3-result', isCorrect, '✅ Правильно! If I were you...', '❌ Неправильно. В subjunctive всегда "were" для всех лиц');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const isCorrect = answer === 'were';
+            showResult('ex4-result', isCorrect, '✅ Правильно! I wish I were rich.', '❌ Неправильно. После wish - were');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase().replace(/[.,!?]/g, '');
+            const correctAnswers = [
+                'it is important that he understand this',
+                'it\'s important that he understand this',
+                'it is important that he should understand this'
+            ];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! It is important that he understand this.', '❌ Неправильно. Правильно: It is important that he understand this.');
+        }
+    </script>
+</body>
+</html>

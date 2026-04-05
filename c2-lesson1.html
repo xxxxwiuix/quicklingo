@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2 Урок 1: Rhetorical Devices - Риторические приемы - QuickLingo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #e8d8c9;
+            --navy: #4b607f;
+            --orange: #f3701e;
+            --light-cream: #f5ebe3;
+            --dark-navy: #3a4a63;
+            --success: #28a745;
+            --error: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(75, 96, 127, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cream);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        
+        .lesson-navigation {
+            background: white;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--light-cream);
+        }
+        
+        .lesson-nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-to-course {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .back-to-course:hover {
+            color: var(--orange);
+        }
+        
+        .nav-arrows {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-arrow {
+            background: var(--light-cream);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-arrow:hover {
+            background: var(--orange);
+            color: white;
+        }
+        
+        .lesson-main {
+            padding: 3rem 0;
+        }
+        
+        .lesson-header {
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-badge {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-header h1 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .theory-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .theory-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .theory-block {
+            margin-bottom: 2rem;
+        }
+        
+        .theory-block h3 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .example-box {
+            background: var(--light-cream);
+            border-left: 4px solid var(--orange);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .highlight {
+            background: #fff3d6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .note {
+            background: #e3f2fd;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .rhetorical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .rhetorical-card {
+            background: linear-gradient(135deg, #f5f0ff 0%, #e8e0ff 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(106, 27, 154, 0.1);
+            border: 1px solid #d1c4e9;
+            transition: transform 0.3s;
+        }
+        
+        .rhetorical-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(106, 27, 154, 0.15);
+        }
+        
+        .rhetorical-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #6a1b9a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #d1c4e9;
+            padding-bottom: 0.5rem;
+        }
+        
+        .rhetorical-definition {
+            font-size: 0.95rem;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .rhetorical-example {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-style: italic;
+            border-left: 4px solid #9c27b0;
+        }
+        
+        .rhetorical-effect {
+            font-size: 0.9rem;
+            color: var(--navy);
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+        
+        .speech-example {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.2);
+        }
+        
+        .speech-author {
+            text-align: right;
+            font-style: italic;
+            color: var(--navy);
+            margin-top: 1rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .comparison-table th {
+            background: var(--navy);
+            color: white;
+            padding: 1rem;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border: 1px solid var(--light-cream);
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--light-cream);
+        }
+        
+        .device-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .device-mini {
+            text-align: center;
+            padding: 1rem;
+            background: var(--light-cream);
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .device-name {
+            font-weight: 700;
+            color: var(--orange);
+        }
+        
+        .vocab-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .vocab-section h2 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .vocab-card {
+            background: var(--light-cream);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .vocab-word {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+        
+        .vocab-translation {
+            color: var(--dark-navy);
+        }
+        
+        .exercises-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(75, 96, 127, 0.1);
+        }
+        
+        .exercises-section h2 {
+            color: var(--navy);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+        
+        .exercise-item {
+            background: var(--light-cream);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-item h4 {
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            margin: 1rem 0;
+            transition: border-color 0.3s;
+        }
+        
+        .exercise-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+        
+        .exercise-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 1rem;
+        }
+        
+        .exercise-btn:hover {
+            background: var(--orange);
+        }
+        
+        .exercise-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .exercise-result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .exercise-result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        footer {
+            background: var(--dark-navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .lesson-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .device-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Quick<span>Lingo</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="english.html">Английский</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lesson-navigation">
+        <div class="container">
+            <div class="lesson-nav-links">
+                <a href="english.html" class="back-to-course">
+                    ← К списку уроков (English)
+                </a>
+                <div class="nav-arrows">
+                    <a href="c1-lesson5.html" class="nav-arrow">←</a>
+                    <a href="c2-lesson2.html" class="nav-arrow">→</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="lesson-main">
+        <div class="container">
+            <div class="lesson-header">
+                <span class="lesson-badge">C2 • Урок 1</span>
+                <h1>Rhetorical Devices (Риторические приемы)</h1>
+            </div>
+
+            <div class="theory-section">
+                <h2>📚 Теория</h2>
+                
+                <div class="theory-block">
+                    <h3>Что такое риторические приемы?</h3>
+                    <p>Риторические приемы - это техники использования языка, которые делают речь более убедительной, запоминающейся и эмоционально воздействующей на аудиторию. Они широко используются в политических речах, рекламе, литературе и публичных выступлениях.</p>
+                    
+                    <div class="speech-example">
+                        <p>"Ask not what your country can do for you – ask what you can do for your country."</p>
+                        <div class="speech-author">— John F. Kennedy</div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Основные риторические приемы</h3>
+                    
+                    <div class="rhetorical-grid">
+                        <!-- Metaphor -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">🎭 Metaphor (Метафора)</div>
+                            <div class="rhetorical-definition">Скрытое сравнение, где одно явление описывается через другое</div>
+                            <div class="rhetorical-example">
+                                "All the world's a stage, and all the men and women merely players."
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Создает яркий образ, помогает понять абстрактное через конкретное
+                            </div>
+                        </div>
+                        
+                        <!-- Simile -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">✨ Simile (Сравнение)</div>
+                            <div class="rhetorical-definition">Явное сравнение с использованием "like" или "as"</div>
+                            <div class="rhetorical-example">
+                                "My love is like a red, red rose."
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Делает описание более наглядным и поэтичным
+                            </div>
+                        </div>
+                        
+                        <!-- Hyperbole -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">📈 Hyperbole (Гипербола)</div>
+                            <div class="rhetorical-definition">Преувеличение для усиления эффекта</div>
+                            <div class="rhetorical-example">
+                                "I've told you a million times to clean your room!"
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Подчеркивает эмоциональную значимость сказанного
+                            </div>
+                        </div>
+                        
+                        <!-- Litotes -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">📉 Litotes (Литота)</div>
+                            <div class="rhetorical-definition">Утверждение через отрицание противоположного</div>
+                            <div class="rhetorical-example">
+                                "He's not the brightest bulb in the box." (Он не очень умный)
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Создает иронию, смягчает высказывание
+                            </div>
+                        </div>
+                        
+                        <!-- Rhetorical Question -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">❓ Rhetorical Question</div>
+                            <div class="rhetorical-definition">Вопрос, не требующий ответа, для привлечения внимания</div>
+                            <div class="rhetorical-example">
+                                "Isn't it a bit late to be asking that question?"
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Вовлекает аудиторию, заставляет задуматься
+                            </div>
+                        </div>
+                        
+                        <!-- Anaphora -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">🔄 Anaphora (Анафора)</div>
+                            <div class="rhetorical-definition">Повторение слов в начале предложений</div>
+                            <div class="rhetorical-example">
+                                "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields..."
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Создает ритм, усиливает эмоциональное воздействие
+                            </div>
+                        </div>
+                        
+                        <!-- Chiasmus -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">🪞 Chiasmus (Хиазм)</div>
+                            <div class="rhetorical-definition">Перекрестное расположение элементов</div>
+                            <div class="rhetorical-example">
+                                "We didn't land on Plymouth Rock; Plymouth Rock landed on us."
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Создает запоминающуюся структуру, подчеркивает контраст
+                            </div>
+                        </div>
+                        
+                        <!-- Oxymoron -->
+                        <div class="rhetorical-card">
+                            <div class="rhetorical-title">🌗 Oxymoron (Оксюморон)</div>
+                            <div class="rhetorical-definition">Сочетание противоположных понятий</div>
+                            <div class="rhetorical-example">
+                                "deafening silence", "bittersweet", "living death"
+                            </div>
+                            <div class="rhetorical-effect">
+                                <strong>Эффект:</strong> Создает парадокс, привлекает внимание
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Сравнение приемов</h3>
+                    
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Прием</th>
+                            <th>Определение</th>
+                            <th>Пример</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Metaphor</span></td>
+                            <td>Скрытое сравнение</td>
+                            <td>"Time is a thief."</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Simile</span></td>
+                            <td>Явное сравнение</td>
+                            <td>"As brave as a lion."</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Personification</span></td>
+                            <td>Олицетворение</td>
+                            <td>"The wind whispered through the trees."</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Alliteration</span></td>
+                            <td>Аллитерация</td>
+                            <td>"Peter Piper picked a peck of pickled peppers."</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Paradox</span></td>
+                            <td>Парадокс</td>
+                            <td>"This statement is false."</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="theory-block">
+                    <h3>Известные примеры из речей</h3>
+                    
+                    <div class="device-showcase">
+                        <div class="device-mini">
+                            <div class="device-name">Anaphora</div>
+                            <div>"I have a dream..." - MLK</div>
+                        </div>
+                        <div class="device-mini">
+                            <div class="device-name">Antithesis</div>
+                            <div>"One small step for man, one giant leap for mankind." - Armstrong</div>
+                        </div>
+                        <div class="device-mini">
+                            <div class="device-name">Tricolon</div>
+                            <div>"Government of the people, by the people, for the people." - Lincoln</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">
+                    <p><strong>📌 Важно!</strong> Риторические приемы должны использоваться умеренно и к месту. Чрезмерное использование может сделать речь неестественной и вычурной.</p>
+                </div>
+            </div>
+
+            <div class="vocab-section">
+                <h2>📖 Rhetorical Terms</h2>
+                <div class="vocab-grid">
+                    <div class="vocab-card"><span class="vocab-word">rhetoric</span><span class="vocab-translation">риторика</span></div>
+                    <div class="vocab-card"><span class="vocab-word">persuasion</span><span class="vocab-translation">убеждение</span></div>
+                    <div class="vocab-card"><span class="vocab-word">emphasis</span><span class="vocab-translation">акцент, выделение</span></div>
+                    <div class="vocab-card"><span class="vocab-word">contrast</span><span class="vocab-translation">контраст</span></div>
+                    <div class="vocab-card"><span class="vocab-word">parallelism</span><span class="vocab-translation">параллелизм</span></div>
+                    <div class="vocab-card"><span class="vocab-word">irony</span><span class="vocab-translation">ирония</span></div>
+                    <div class="vocab-card"><span class="vocab-word">sarcasm</span><span class="vocab-translation">сарказм</span></div>
+                    <div class="vocab-card"><span class="vocab-word">understatement</span><span class="vocab-translation">преуменьшение</span></div>
+                </div>
+            </div>
+
+            <div class="exercises-section">
+                <h2>✏️ Упражнения</h2>
+
+                <!-- Упражнение 1: Identify device -->
+                <div class="exercise-item" id="ex1">
+                    <h4>Упражнение 1: Определите прием</h4>
+                    <p>"The pen is mightier than the sword."</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex1" value="simile"> Simile</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="metaphor"> Metaphor</label>
+                        <label class="radio-option"><input type="radio" name="ex1" value="hyperbole"> Hyperbole</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise1()">Проверить</button>
+                    <div class="exercise-result" id="ex1-result"></div>
+                </div>
+
+                <!-- Упражнение 2: Anaphora -->
+                <div class="exercise-item" id="ex2">
+                    <h4>Упражнение 2: Что такое анафора?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex2" value="end"> Повторение в конце предложений</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="beginning"> Повторение в начале предложений</label>
+                        <label class="radio-option"><input type="radio" name="ex2" value="middle"> Повторение в середине</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise2()">Проверить</button>
+                    <div class="exercise-result" id="ex2-result"></div>
+                </div>
+
+                <!-- Упражнение 3: Oxymoron -->
+                <div class="exercise-item" id="ex3">
+                    <h4>Упражнение 3: Найдите оксюморон</h4>
+                    <p>Какой из этих примеров является оксюмороном?</p>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="ex3" value="deafening"> deafening silence</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="loud"> loud music</label>
+                        <label class="radio-option"><input type="radio" name="ex3" value="bright"> bright light</label>
+                    </div>
+                    <button class="exercise-btn" onclick="checkExercise3()">Проверить</button>
+                    <div class="exercise-result" id="ex3-result"></div>
+                </div>
+
+                <!-- Упражнение 4: Create simile -->
+                <div class="exercise-item" id="ex4">
+                    <h4>Упражнение 4: Создайте сравнение (simile)</h4>
+                    <p>He is as brave as a ______.</p>
+                    <input type="text" class="exercise-input" id="ex4-input" placeholder="Введите животное...">
+                    <button class="exercise-btn" onclick="checkExercise4()">Проверить</button>
+                    <div class="exercise-result" id="ex4-result"></div>
+                </div>
+
+                <!-- Упражнение 5: Identify in speech -->
+                <div class="exercise-item" id="ex5">
+                    <h4>Упражнение 5: Определите прием</h4>
+                    <p>"We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields..."</p>
+                    <input type="text" class="exercise-input" id="ex5-input" placeholder="Введите название приема...">
+                    <button class="exercise-btn" onclick="checkExercise5()">Проверить</button>
+                    <div class="exercise-result" id="ex5-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 QuickLingo. Разработала Аббасова Эльвира.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showResult(elementId, isCorrect, correctMessage, wrongMessage) {
+            const resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'exercise-result ' + (isCorrect ? 'success' : 'error');
+            resultDiv.textContent = isCorrect ? correctMessage : wrongMessage;
+        }
+
+        // Упражнение 1
+        function checkExercise1() {
+            const selected = document.querySelector('input[name="ex1"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'metaphor';
+            showResult('ex1-result', isCorrect, '✅ Правильно! Это метафора (скрытое сравнение)', '❌ Неправильно. Это метафора (перо и меч символизируют силу слова и оружия)');
+        }
+
+        // Упражнение 2
+        function checkExercise2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'beginning';
+            showResult('ex2-result', isCorrect, '✅ Правильно! Анафора - повторение в начале предложений', '❌ Неправильно. Анафора - повторение в начале');
+        }
+
+        // Упражнение 3
+        function checkExercise3() {
+            const selected = document.querySelector('input[name="ex3"]:checked');
+            if (!selected) { alert('Выберите ответ'); return; }
+            const isCorrect = selected.value === 'deafening';
+            showResult('ex3-result', isCorrect, '✅ Правильно! "Deafening silence" - оксюморон (оглушительная тишина)', '❌ Неправильно. Оксюморон - сочетание противоположностей: deafening silence');
+        }
+
+        // Упражнение 4
+        function checkExercise4() {
+            const answer = document.getElementById('ex4-input').value.trim().toLowerCase();
+            const correctAnswers = ['lion', 'ox', 'bull', 'tiger'];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex4-result', isCorrect, '✅ Правильно! "As brave as a lion" - классическое сравнение', '❌ Неправильно. Обычно говорят "as brave as a lion"');
+        }
+
+        // Упражнение 5
+        function checkExercise5() {
+            const answer = document.getElementById('ex5-input').value.trim().toLowerCase();
+            const correctAnswers = ['anaphora', 'анафора'];
+            const isCorrect = correctAnswers.includes(answer);
+            showResult('ex5-result', isCorrect, '✅ Правильно! Это анафора (повторение "we shall" в начале)', '❌ Неправильно. Это анафора - повторение в начале предложений');
+        }
+    </script>
+</body>
+</html>
